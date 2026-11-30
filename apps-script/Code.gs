@@ -58,14 +58,19 @@ function javob_(o) { return ContentService.createTextOutput(JSON.stringify(o)).s
  *  Guruh ID'sini topib TG_CHAT ga o'zi yozadi. */
 function chatIdniTop() {
   var token = PropertiesService.getScriptProperties().getProperty('TG_TOKEN');
+  var me = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getMe').getContentText());
   var r = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates').getContentText());
-  var guruh = null;
+  var guruh = null, korildi = [];
   (r.result || []).forEach(function (u) {
-    var m = u.message || u.my_chat_member || u.channel_post;
-    if (m && m.chat && (m.chat.type === 'group' || m.chat.type === 'supergroup')) guruh = m.chat;
+    var m = u.message || u.my_chat_member || u.channel_post || u.chat_member;
+    if (m && m.chat) {
+      korildi.push(m.chat.type + ': ' + (m.chat.title || m.chat.first_name || ''));
+      if (m.chat.type === 'group' || m.chat.type === 'supergroup' || m.chat.type === 'channel') guruh = m.chat;
+    }
   });
-  if (guruh) { PropertiesService.getScriptProperties().setProperty('TG_CHAT', String(guruh.id)); Logger.log('Topildi: ' + guruh.title + ' = ' + guruh.id); }
-  else Logger.log('Guruh topilmadi: botni guruhga qo\'shib, guruhda biror xabar yozing va qayta ishga tushiring.');
+  Logger.log('Bot: @' + (me.result && me.result.username) + ' | yangilanishlar: ' + (r.result || []).length + ' | ' + korildi.join(' ; '));
+  if (guruh) { PropertiesService.getScriptProperties().setProperty('TG_CHAT', String(guruh.id)); Logger.log('Topildi: ' + guruh.title + ' (' + guruh.type + ')'); }
+  else Logger.log('Guruh topilmadi: botni guruhga admin qilib qo\'shing, guruhda xabar yozing va qayta ishga tushiring.');
 }
 
 /** Sinov: guruhga sinov xabari yuboradi va jadvalni yaratadi. */

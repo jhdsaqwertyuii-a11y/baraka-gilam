@@ -206,7 +206,7 @@ const HOLATLAR = window.HOLATLAR || {};
 const YANGILANGAN = window.YANGILANGAN || '';
 const PRICE = 12000;
 // Google Apps Script manzili (zakazlar operatorlar Telegram guruhiga boradi). Bo'sh bo'lsa — eski usul: tayyor xabar.
-const ZAKAZ_URL = '';
+const ZAKAZ_URL = 'https://script.google.com/macros/s/AKfycbxBEIRKPrBVi-k4vyfnk-6mRgBHi9ZeTlTHmFbBdPgH5vYFPE_wspC9BO9JkulQUq3JYQ/exec';
 const stages = ['Qabul qilindi','Olib kelinmoqda','Yuvilmoqda','Quridi','Qadoqlandi','Topshirildi'];
 const notes = ["Buyurtmangiz qabul qilindi. Haydovchimiz gilamni olib ketish uchun keladi.","Haydovchimiz gilamingizni sexga olib kelmoqda.",'Gilamingiz sexda, hozir yuvilmoqda.','Gilamingiz yuvildi va quridi. Endi qadoqlanadi.','Gilamingiz qadoqlandi va tayyor! Tez orada yetkazib beramiz.','Gilamingiz egasiga topshirildi. Rahmat!'];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
