@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baraka gilam yuvish</title>
+<meta name="description" content="Baraka — Samarqandda gilam, adyol, matras va parda yuvish. 1 m² — 12 000 so'm. Gilamingiz holatini kod bo'yicha kuzating.">
+<link rel="icon" href="img/logo.png">
+<meta property="og:title" content="Baraka gilam yuvish — Samarqand">
+<meta property="og:description" content="Gilam, adyol, matras va parda yuvish. 1 m² — 12 000 so'm. Buyurtma holatini kod bo'yicha kuzating.">
+<meta property="og:image" content="img/keyin.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DryCleaningOrLaundry","name":"Baraka gilam yuvish","telephone":"+998880360060","address":{"@type":"PostalAddress","streetAddress":"Super yo'li","addressLocality":"Samarqand","addressCountry":"UZ"},"priceRange":"12 000 so'm / m²"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ishonchli, samimiy mahalliy xizmat
+   IDEA: kir va toza gilamni yonma-yon ko'rsatadigan sex oynasi
+   PICTURE: oldin/keyin surgichli haqiqiy ko'rinishdagi oq gilam
+   COLOUR and TYPE: qora fon, Baraka qizili, oq; Unbounded + Manrope
+   LAYOUT: menyu, hero+surgich, kuzatish, kalkulyator, xizmatlar, buyurtma, pastki qism */
+:root{color-scheme:dark;--bg:#0E0A0B;--card:#1A1214;--card2:#140D0F;--line:#3A2A2D;--ink:#F5ECEC;--mute:#BBA8AA;--red:#B3121B;--hot:#FF4D55;--soft:#FF6B70}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Manrope',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:var(--soft)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.disp{font-family:'Unbounded',system-ui,sans-serif;font-weight:800;line-height:1.1;text-wrap:balance}
+.eyebrow{font-size:13px;font-weight:800;color:var(--soft)}
+h2.disp{font-size:clamp(26px,3.6vw,40px);margin-top:8px}
+header{position:sticky;top:0;z-index:5;background:rgba(14,10,11,.93);border-bottom:1px solid #2A1F21}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand img{width:46px;height:46px;border-radius:12px;background:#fff}
+.brand b{font-family:'Unbounded',sans-serif;font-size:20px;letter-spacing:2px;display:block;line-height:1}
+.brand small{font-size:10px;font-weight:700;letter-spacing:2.5px;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;font-size:15px}
+nav a{color:#D9CACB;text-decoration:none}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.red{background:var(--red);color:#fff}.btn.hot{background:var(--hot);color:#1A0709}
+.btn.ghost{background:var(--card);color:#fff;border:1px solid var(--line)}
+.btn.white{background:#fff;color:var(--red)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #FFB3B6;outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:clamp(36px,6vw,80px)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid #4A2A2E;background:var(--card);font-size:13px;font-weight:700;color:#FFB3B6}
+.pill i{width:8px;height:8px;border-radius:4px;background:var(--soft)}
+.hero h1{font-size:clamp(32px,5vw,58px);margin-top:20px}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.lead{margin-top:18px;font-size:18px;color:#C9B8B9;max-width:560px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{margin-top:32px;display:flex;flex-wrap:wrap;gap:32px}
+.facts b{font-family:'Unbounded',sans-serif;font-size:26px;white-space:nowrap}.facts span{display:block;font-size:13px;color:#A89597}
+.ba{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:#2B2224;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.ba .after{clip-path:inset(0 50% 0 0)}
+.ba .line{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:22px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:800;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.tag{position:absolute;top:14px;padding:6px 12px;border-radius:8px;background:rgba(0,0,0,.62);font-size:12px;font-weight:800}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.note{margin-top:10px;font-size:13px;color:#A89597}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,44px)}
+section{padding-block:28px}
+.track-top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+.track-top>div{flex:1 1 380px}
+.field{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 360px}
+.field input{flex:1 1 200px}
+input,select,textarea{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#1E1517;color:#fff;font:700 16px 'Manrope',sans-serif}
+textarea{padding:12px 14px;min-height:80px;resize:vertical;font-weight:600}
+label{font-size:13px;font-weight:700;color:#C9B8B9;display:block;margin-bottom:6px}
+.status{margin-top:24px}
+.status .msg{padding:16px 20px;border-radius:14px;background:#2A1517;color:#FFB3B6;font-weight:600}
+.steps{margin-top:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.step{border-radius:14px;padding:14px;background:var(--card2);border:1px solid #2E2224;color:#8F7F80;font-weight:800;font-size:15px}
+.step .dot{width:30px;height:30px;border-radius:15px;background:#2E2224;display:grid;place-items:center;font-size:14px;margin-bottom:8px}
+.step.done{color:#fff;border-color:#5A2A2E}.step.done .dot{background:var(--hot);color:#1A0709}
+.step.now{background:var(--red);border-color:var(--hot);color:#fff}.step.now .dot{background:#fff;color:var(--red)}
+.calc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.rug{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) 44px;gap:10px;align-items:end;padding:14px;border-radius:16px;background:var(--card2);border:1px solid #2E2224;margin-top:12px}
+.rug .n{font-weight:800;color:var(--soft);align-self:center}
+.rug .sum{text-align:right}.rug .sum small{display:block;font-size:12px;color:#A89597;font-weight:700}.rug .sum b{white-space:nowrap}
+.x{width:44px;height:50px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--soft);font-size:22px;cursor:pointer}
+.add{margin-top:14px;min-height:48px;padding:0 20px;border-radius:12px;border:1px dashed #5A3B3E;background:transparent;color:#fff;font:700 15px 'Manrope',sans-serif;cursor:pointer}
+.total{background:var(--red);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:10px}
+.total small{color:#FFE3E4;font-weight:700;font-size:14px}
+.total .big{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.1;white-space:nowrap}
+.total p{font-size:13px;color:#FFE3E4}
+.svc{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.svc div{background:var(--card);border:1px solid #2E2224;border-radius:20px;padding:22px}
+.svc b{display:block;font-size:19px}.svc span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.order{background:var(--red);border-radius:28px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px}
+.order .lead{color:#FFE3E4}
+.contact{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.contact a,.contact div{display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:14px;background:rgba(0,0,0,.22);color:#fff;font-weight:800;text-decoration:none}
+form{background:var(--card2);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.out{display:none;background:var(--card2);border-radius:22px;padding:24px}
+.out pre{white-space:pre-wrap;background:#1E1517;border-radius:12px;padding:14px;font:600 15px/1.6 'Manrope',sans-serif;margin:14px 0}
+footer{border-top:1px solid #2A1F21;margin-top:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:26px;color:#A89597;font-size:14px}
+footer img{width:30px;height:30px;border-radius:8px;background:#fff;vertical-align:middle;margin-right:8px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:6;width:58px;height:58px;border-radius:29px;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@media(max-width:900px){.hero,.calc,.order{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
+@media(max-width:600px){.rug{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.rug .n{grid-column:1/-1}.rug .sum{grid-column:1/-1;text-align:left}.bar .btn{min-height:44px;padding:0 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="img/logo.png" alt="Baraka logotipi"><span><b>BARAKA</b><small>GILAM YUVISH</small></span></a>
+<nav aria-label="Asosiy menyu"><a href="#kuzatish">Gilamim qayerda?</a><a href="#kalkulyator">Narx hisoblash</a><a href="#xizmatlar">Xizmatlar</a><a href="#buyurtma">Buyurtma</a></nav>
+<a class="btn ghost" href="tel:+998880360060">88 036 00 60</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<span class="pill"><i></i>Samarqand va atrofi</span>
+<h1 class="disp">Biz shunchaki yuvmaymiz — <em>muammoga yechim</em> beramiz</h1>
+<p class="lead">Eski dog', ketmaydigan hid, ichiga singib ketgan chang — har bir gilamni tekshirib, aynan shu muammoga mos usulda yuvamiz.</p>
+<div class="row" style="margin-top:28px"><a class="btn red" href="#buyurtma">Buyurtma berish</a><a class="btn ghost" href="#kalkulyator">Narxni hisoblash</a></div>
+<div class="facts"><div><b>12 000</b><span>so'm / 1 m²</span></div><div><b>4 kun</b><span>tayyor bo'lish muddati</span></div></div>
+</div>
+<div>
+<div class="ba" id="ba">
+<img src="img/oldin.jpg" alt="Yuvishdan oldin: kir va dog'li oq gilam">
+<img class="after" id="after" src="img/keyin.jpg" alt="Yuvilgandan keyin: toza oq gilam">
+<div class="line" id="baLine"></div><div class="knob" id="baKnob" aria-hidden="true">⇆</div>
+<span class="tag" style="left:14px">KEYIN</span><span class="tag" style="right:14px">OLDIN</span>
+<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Oldin va keyin rasmini surish">
+</div>
+<p class="note">Surib ko'ring: yuvishdan oldin va keyin</p>
+</div>
+</div>
+
+<section id="kuzatish"><div class="wrap"><div class="panel">
+<div class="track-top">
+<div><div class="eyebrow">Buyurtmani kuzatish</div><h2 class="disp">Gilamim qayerda?</h2><p style="margin-top:8px;color:var(--mute)">Kvitansiyadagi buyurtma raqamini kiriting — gilamingiz qaysi bosqichda ekanini ko'rasiz.</p></div>
+<form class="field" id="trackForm" style="background:none;padding:0;flex-direction:row"><label for="code" style="position:absolute;left:-9999px">Buyurtma raqami</label><input id="code" inputmode="numeric" autocomplete="off" placeholder="Masalan: 1936"><button class="btn hot" type="submit">Tekshirish</button></form>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+<p class="note" id="upd"></p>
+</div></div></section>
+
+<section id="kalkulyator"><div class="wrap calc">
+<div class="panel">
+<div class="eyebrow">Kalkulyator</div><h2 class="disp">Narxni o'zingiz hisoblang</h2>
+<p style="margin-top:8px;color:var(--mute)">Gilamning enini va bo'yini metrda kiriting. 1 m² — 12 000 so'm.</p>
+<div id="rugs"></div>
+<button class="add" id="addRug" type="button">+ Yana gilam qo'shish</button>
+</div>
+<div class="total">
+<small>Jami maydon</small><div class="big" id="tArea">0 m²</div>
+<div style="height:1px;background:rgba(255,255,255,.25)"></div>
+<small>Jami narx</small><div class="big" id="tSum">0 so'm</div>
+<p>Taxminiy narx. Aniq summa gilam sexda o'lchangandan keyin aytiladi.</p>
+<a class="btn white" href="#buyurtma" style="margin-top:auto">Buyurtma berish</a>
+</div>
+</div></section>
+
+<section id="xizmatlar"><div class="wrap">
+<div class="eyebrow">Xizmatlar</div><h2 class="disp">Nimalarni yuvamiz?</h2>
+<div class="svc">
+<div><b>Gilam</b><span>Chuqur yuvish, dog' va hidni ketkazish.</span></div>
+<div><b>Adyol</b><span>Ichigacha yuvib, yumshoq holda qaytaramiz.</span></div>
+<div><b>Matras</b><span>Chang, dog' va hiddan tozalash.</span></div>
+<div><b>Parda</b><span>Matosiga mos ehtiyotkor yuvish.</span></div>
+<div><b>Yumshoq mebel</b><span>Divan va kreslolarni tozalash.</span></div>
+</div>
+</div></section>
+
+<section id="buyurtma"><div class="wrap order">
+<div>
+<h2 class="disp">Buyurtma bering</h2>
+<p class="lead">Formani to'ldiring — tayyor xabarni Telegram'da bizga yuborasiz yoki qo'ng'iroq qiling.</p>
+<div class="contact"><a href="tel:+998880360060">Telefon: 88 036 00 60</a><a href="https://t.me/barakagilam_yuvish">Telegram: @barakagilam_yuvish</a><div>Manzil: Samarqand, Super yo'li</div></div>
+</div>
+<div>
+<form id="orderForm">
+<div><label for="fName">Ismingiz</label><input id="fName" autocomplete="name" placeholder="Masalan: Aziza" required></div>
+<div><label for="fTel">Telefon raqam</label><input id="fTel" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></div>
+<div><label for="fAdr">Manzil</label><input id="fAdr" autocomplete="street-address" placeholder="Mahalla, ko'cha, uy"></div>
+<div><label for="fNote">Izoh (ixtiyoriy)</label><textarea id="fNote" placeholder="Gilamlar soni, qulay vaqt"></textarea></div>
+<button class="btn hot" type="submit">Buyurtma xabarini tayyorlash</button>
+</form>
+<div class="out" id="out">
+<b style="font-size:18px">Xabaringiz tayyor</b>
+<p style="color:var(--mute);margin-top:6px">Nusxa oling va Telegram'da bizga yuboring yoki 88 036 00 60 ga qo'ng'iroq qiling.</p>
+<pre id="msg"></pre>
+<div class="row"><button class="btn white" id="copyBtn" type="button">Nusxa olish</button><a class="btn ghost" href="https://t.me/barakagilam_yuvish">Telegram'ni ochish</a><button class="btn ghost" id="backBtn" type="button">Tahrirlash</button></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><img src="img/logo.png" alt=""><b style="color:#fff">BARAKA</b> — muammoga yechim</span><span>Samarqand, Super yo'li · 88 036 00 60 · @barakagilam_yuvish</span></div></footer>
+<a class="fab" href="https://t.me/barakagilam_yuvish" aria-label="Telegram orqali yozish"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></a>
+
+<script src="holatlar.js"></script>
+<script>
+{
+const HOLATLAR = window.HOLATLAR || {};
+const YANGILANGAN = window.YANGILANGAN || '';
+const PRICE = 12000;
+const stages = ['Yuvilmoqda','Quridi','Qadoqlandi','Yetkazilmoqda','Topshirildi'];
+const notes = ['Gilamingiz sexda, hozir yuvilmoqda.','Gilamingiz yuvildi va quridi. Endi qadoqlanadi.','Gilamingiz qadoqlandi va tayyor! Tez orada yetkazib beramiz.',"Gilamingiz yo'lda — haydovchimiz olib bormoqda.",'Gilamingiz egasiga topshirildi. Rahmat!'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+// oldin/keyin
+const r = document.getElementById('baRange'), af = document.getElementById('after'), ln = document.getElementById('baLine'), kn = document.getElementById('baKnob');
+const setBA = v => { af.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; ln.style.left = v + '%'; kn.style.left = v + '%'; };
+r.addEventListener('input', () => setBA(r.value)); setBA(50);
+
+// kuzatish
+document.getElementById('upd').textContent = 'Holatlar kuniga 2 marta yangilanadi. Oxirgi yangilanish: ' + YANGILANGAN;
+const st = document.getElementById('status');
+document.getElementById('trackForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const k = document.getElementById('code').value.replace(/\D/g, '');
+  if (!k) { st.innerHTML = '<p class="msg">Buyurtma raqamini kiriting.</p>'; return; }
+  if (!Object.prototype.hasOwnProperty.call(HOLATLAR, k)) { st.innerHTML = '<p class="msg">' + esc(k) + " raqamli buyurtma hozir sexda topilmadi: gilam hali olib kelinmagan yoki allaqachon topshirilgan bo'lishi mumkin. Aniqlash uchun 88 036 00 60 ga qo'ng'iroq qiling.</p>"; return; }
+  const cur = HOLATLAR[k];
+  st.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline"><b class="disp" style="font-size:22px">№ ' + esc(k) + '</b><b style="color:var(--soft);font-size:18px">' + stages[cur] + '</b></div><p style="margin-top:6px;color:#C9B8B9">' + notes[cur] + '</p><div class="steps">' +
+    stages.map((s, i) => '<div class="step ' + (i < cur ? 'done' : i === cur ? 'now' : '') + '"><div class="dot">' + (i < cur ? '✓' : i + 1) + '</div>' + s + '</div>').join('') + '</div>';
+});
+
+// kalkulyator
+let rugs = [{ id: 1, w: '', l: '' }], nid = 2;
+const box = document.getElementById('rugs');
+const num = v => { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) && x > 0 ? x : 0; };
+const area = g => Math.round(num(g.w) * num(g.l) * 100) / 100;
+const totals = () => { const a = rugs.reduce((t, g) => t + area(g), 0); document.getElementById('tArea').textContent = (Math.round(a * 100) / 100).toString().replace('.', ',') + ' m²'; document.getElementById('tSum').textContent = fmt(a * PRICE) + " so'm"; };
+const drawRugs = () => {
+  box.innerHTML = rugs.map((g, i) => '<div class="rug" data-id="' + g.id + '"><div class="n">' + (i + 1) + '-gilam</div><div><label for="w' + g.id + '">Eni (m)</label><input id="w' + g.id + '" data-f="w" inputmode="decimal" placeholder="2" value="' + esc(g.w) + '"></div><div><label for="l' + g.id + '">Bo\'yi (m)</label><input id="l' + g.id + '" data-f="l" inputmode="decimal" placeholder="3" value="' + esc(g.l) + '"></div><div class="sum"><small id="a' + g.id + '">' + area(g).toString().replace('.', ',') + ' m²</small><b id="s' + g.id + '">' + fmt(area(g) * PRICE) + " so'm</b></div><button class=\"x\" type=\"button\" aria-label=\"Gilamni olib tashlash\">×</button></div>").join('');
+  totals();
+};
+box.addEventListener('input', e => { const row = e.target.closest('.rug'); if (!row) return; const g = rugs.find(x => x.id == row.dataset.id); g[e.target.dataset.f] = e.target.value; document.getElementById('a' + g.id).textContent = area(g).toString().replace('.', ',') + ' m²'; document.getElementById('s' + g.id).textContent = fmt(area(g) * PRICE) + " so'm"; totals(); });
+box.addEventListener('click', e => { if (!e.target.classList.contains('x')) return; const id = e.target.closest('.rug').dataset.id; rugs = rugs.filter(x => x.id != id); if (!rugs.length) rugs = [{ id: nid++, w: '', l: '' }]; drawRugs(); });
+document.getElementById('addRug').addEventListener('click', () => { rugs.push({ id: nid++, w: '', l: '' }); drawRugs(); });
+drawRugs();
+
+// buyurtma
+const of = document.getElementById('orderForm'), out = document.getElementById('out'), msg = document.getElementById('msg');
+of.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const a = rugs.reduce((t, g) => t + area(g), 0);
+  let t = 'Assalomu alaykum! Gilam yuvishga buyurtma:\nIsm: ' + v('fName') + '\nTelefon: ' + v('fTel');
+  if (v('fAdr')) t += '\nManzil: ' + v('fAdr');
+  if (v('fNote')) t += '\nIzoh: ' + v('fNote');
+  if (a > 0) t += '\nKalkulyator: ' + (Math.round(a * 100) / 100).toString().replace('.', ',') + ' m², taxminan ' + fmt(a * PRICE) + " so'm";
+  msg.textContent = t; of.style.display = 'none'; out.style.display = 'block';
+});
+document.getElementById('backBtn').addEventListener('click', () => { out.style.display = 'none'; of.style.display = 'flex'; });
+document.getElementById('copyBtn').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(msg.textContent); e.target.textContent = 'Nusxa olindi ✓'; }
+  catch (err) { e.target.textContent = "Matnni belgilab nusxa oling"; }
+});
+}
+</script>
+</body>
+</html>
