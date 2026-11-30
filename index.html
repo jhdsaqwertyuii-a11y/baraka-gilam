@@ -16,350 +16,320 @@
 <style>
 :root{color-scheme:dark;--bg:#0B0708;--bg2:#120B0D;--card:#181012;--card2:#1F1416;--line:#33221F;--line2:#4A2C2F;--ink:#FBF3F2;--mute:#B9A4A5;--red:#C8101B;--red2:#8E0A12;--hot:#FF3B47;--soft:#FF8A90;--gold:#FFC9A8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Manrope',system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Manrope',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 a{color:var(--soft)}
-img{max-width:100%}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
 .disp{font-family:'Unbounded',system-ui,sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
-.eyebrow{font-size:13px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--hot)}
-.sec-head{text-align:center;max-width:760px;margin:0 auto 34px}
-.sec-head h2{font-size:clamp(26px,3.8vw,44px);margin-top:12px}
-.sec-head p{margin-top:12px;color:var(--mute);font-size:17px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--hot)}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 24px}
+.sec-head h2{font-size:clamp(24px,3.2vw,36px);margin-top:10px}
+.sec-head p{margin-top:8px;color:var(--mute)}
 .grad{background:linear-gradient(90deg,#FF6A72,#FF2D3A 50%,#FFB199);-webkit-background-clip:text;background-clip:text;color:transparent}
-section{padding-block:clamp(48px,7vw,90px)}
+section{padding-block:clamp(36px,5vw,60px)}
+.alt{background:var(--bg2)}
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(11,7,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #261718}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
-.brand img{width:46px;height:46px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px #3a2224,0 6px 20px rgba(200,16,27,.35)}
-.brand b{font-family:'Unbounded',sans-serif;font-size:21px;letter-spacing:2px;display:block;line-height:1}
-.brand small{font-size:10px;font-weight:800;letter-spacing:.34em;color:var(--soft)}
-nav.main{display:flex;gap:4px;font-weight:700;font-size:15px}
-nav.main a{color:#D9C6C7;text-decoration:none;padding:8px 12px;border-radius:10px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,7,8,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #261718}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand img{width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:0 6px 20px rgba(200,16,27,.35)}
+.brand b{font-family:'Unbounded',sans-serif;font-size:20px;letter-spacing:2px;display:block;line-height:1}
+.brand small{font-size:9.5px;font-weight:800;letter-spacing:.32em;color:var(--soft)}
+nav.main{display:flex;gap:2px;font-weight:700;font-size:15px}
+nav.main a{color:#D9C6C7;text-decoration:none;padding:8px 11px;border-radius:10px}
 nav.main a:hover{color:#fff;background:#1E1315}
-.hright{display:flex;align-items:center;gap:10px}
-.icon-btn{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#1A1012;border:1px solid var(--line2);color:#fff}
+.hright{display:flex;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#1A1012;border:1px solid var(--line2);color:#fff;cursor:pointer}
+.lang{display:flex;padding:4px;border-radius:13px;background:#1A1012;border:1px solid var(--line2)}
+.lang button{border:0;background:transparent;color:#B9A4A5;font:800 13px 'Manrope',sans-serif;padding:0 10px;min-height:34px;border-radius:9px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#2E1B1E;color:#fff}
 .burger{display:none}
-.mnav{display:none;flex-direction:column;gap:4px;padding:0 0 14px}
-.mnav a{color:#fff;text-decoration:none;font-weight:700;padding:13px 14px;border-radius:12px;background:#160E10}
+.mnav{display:none;flex-direction:column;gap:4px;padding:0 0 12px}
+.mnav a{color:#fff;text-decoration:none;font-weight:700;padding:12px 14px;border-radius:12px;background:#160E10}
 .mnav.open{display:flex}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:16px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:15px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn.red{background:linear-gradient(135deg,#E0141F,#9E0B14);color:#fff;box-shadow:0 10px 30px rgba(224,20,31,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.red{background:linear-gradient(135deg,#E0141F,#9E0B14);color:#fff;box-shadow:0 10px 30px rgba(224,20,31,.33),inset 0 1px 0 rgba(255,255,255,.18)}
 .btn.ghost{background:transparent;color:#fff;border:1.5px solid var(--line2)}
-.btn.ghost:hover{border-color:var(--hot)}
 .btn.white{background:#fff;color:var(--red2)}
-.btn.sm{min-height:46px;padding:0 18px;font-size:15px;border-radius:13px}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #FFB3B6;outline-offset:2px}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px;border-radius:13px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #FFB3B6;outline-offset:2px}
 
-/* hero */
 .hero-bg{position:relative;overflow:hidden}
-.hero-bg:before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(600px 380px at 78% 30%,rgba(200,16,27,.32),transparent 70%),radial-gradient(520px 340px at 10% 10%,rgba(255,90,70,.12),transparent 70%);pointer-events:none}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:clamp(36px,6vw,84px)}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(24,16,18,.8);font-size:14px;font-weight:700;color:var(--gold)}
+.hero-bg:before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(560px 360px at 78% 30%,rgba(200,16,27,.3),transparent 70%),radial-gradient(500px 320px at 10% 10%,rgba(255,90,70,.1),transparent 70%);pointer-events:none}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-block:clamp(28px,5vw,64px)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 15px;border-radius:999px;border:1px solid var(--line2);background:rgba(24,16,18,.8);font-size:14px;font-weight:700;color:var(--gold)}
 .pill i{width:9px;height:9px;border-radius:5px;background:#33D17A;box-shadow:0 0 0 4px rgba(51,209,122,.18)}
-.hero h1{font-size:clamp(34px,5.4vw,64px);margin-top:22px}
-.lead{margin-top:20px;font-size:18px;color:#CDB9BA;max-width:580px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.stats{margin-top:38px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:580px}
-.stats div{padding:16px 18px;border-radius:18px;background:rgba(24,16,18,.75);border:1px solid var(--line)}
-.stats b{font-family:'Unbounded',sans-serif;font-size:clamp(20px,2.4vw,26px);display:block;white-space:nowrap}
-.stats span{font-size:13px;color:#A99596;font-weight:600}
-.ba{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:4/5;background:#2B2224;touch-action:pan-y;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 8px rgba(200,16,27,.08)}
+.hero h1{font-size:clamp(32px,5vw,56px);margin-top:18px}
+.lead{margin-top:16px;font-size:17px;color:#CDB9BA;max-width:560px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.stats{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:540px}
+.stats div{padding:13px 15px;border-radius:16px;background:rgba(24,16,18,.75);border:1px solid var(--line)}
+.stats b{font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,23px);display:block;white-space:nowrap}
+.stats span{font-size:12.5px;color:#A99596;font-weight:600}
+.ba{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:4/5;max-height:560px;margin-inline:auto;background:#2B2224;touch-action:pan-y;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 7px rgba(200,16,27,.08)}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
 .ba .after{clip-path:inset(0 50% 0 0)}
 .ba .line{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1px;background:#fff;pointer-events:none}
-.ba .knob{position:absolute;top:50%;left:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:25px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:800;font-size:18px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-.tag{position:absolute;top:16px;padding:7px 13px;border-radius:9px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);font-size:12px;font-weight:800;letter-spacing:.12em}
+.ba .knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:23px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:800;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.tag{position:absolute;top:14px;padding:6px 12px;border-radius:9px;background:rgba(0,0,0,.6);font-size:12px;font-weight:800;letter-spacing:.12em}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.note{margin-top:12px;font-size:14px;color:#A99596;text-align:center}
+.note{margin-top:10px;font-size:13.5px;color:#A99596;text-align:center}
 
-/* strip */
 .strip{background:linear-gradient(90deg,#7A0910,#C8101B 50%,#7A0910);border-block:1px solid #E0303A;overflow:hidden}
-.marq{display:flex;gap:46px;width:max-content;padding:16px 0;animation:mq 32s linear infinite;font-weight:800;font-size:17px;white-space:nowrap}
-.marq span{display:flex;align-items:center;gap:10px}
+.marq{display:flex;gap:42px;width:max-content;padding:13px 0;animation:mq 32s linear infinite;font-weight:800;font-size:16px;white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* videos */
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.reel{position:relative;border-radius:24px;overflow:hidden;background:#140C0E;border:1px solid var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+/* videolar: kichik kartalar, telefonda yonma-yon suriladi */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:16px}
+.reel{border-radius:20px;overflow:hidden;background:#140C0E;border:1px solid var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.4)}
 .reel .frame{position:relative;aspect-ratio:9/16;overflow:hidden;background:linear-gradient(160deg,#2A1215,#120A0B);container-type:inline-size}
 .reel iframe{position:absolute;left:-21.11cqw;top:-54px;border:0;width:calc(142.22cqw + 15px);height:calc(177.78cqw + 300px);background:transparent}
-.reel .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#241517;border:1px solid var(--line2);font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
-.chip.hot{background:rgba(200,16,27,.2);border-color:#7A1A20;color:var(--soft)}
-.reel .meta b{font-size:15px}
-.reels-cta{margin-top:30px;display:flex;justify-content:center}
+.reel .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;font-size:14px;font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(200,16,27,.2);border:1px solid #7A1A20;font-size:12.5px;font-weight:800;color:var(--soft);white-space:nowrap}
+.revs{grid-template-columns:repeat(2,minmax(0,250px))}
 
-/* prices */
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.price{position:relative;padding:26px;border-radius:24px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
-.price:hover{border-color:#6A2A2F;transform:translateY(-2px)}
-.price .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:#2A1518;border:1px solid #3E2225;margin-bottom:10px}
-.price h3{font-size:19px;font-weight:800}
-.price .p{font-family:'Unbounded',sans-serif;font-weight:700;font-size:21px;color:#fff;margin-top:4px}
-.price .p small{font-family:'Manrope',sans-serif;font-size:14px;color:var(--mute);font-weight:700}
-.price .d{font-size:14px;color:var(--mute)}
-.price.top{background:linear-gradient(160deg,#B20F19,#5E070C);border-color:#E0303A}
-.price.top .p small,.price.top .d{color:#FFDCDD}
+/* narxlar: ixcham ro'yxat */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.price{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.price .ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#2A1518;border:1px solid #3E2225}
+.price div{flex:1}
+.price h3{font-size:15.5px;font-weight:800}
+.price small{display:block;font-size:12.5px;color:var(--mute);font-weight:600;line-height:1.35}
+.price .p{font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px;white-space:nowrap;text-align:right}
+.price.top{background:linear-gradient(150deg,#B20F19,#5E070C);border-color:#E0303A}
+.price.top small{color:#FFDCDD}
 .price.top .ic{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25)}
-.price .badge{position:absolute;top:18px;right:18px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:8px;background:#fff;color:var(--red2)}
-.price a{margin-top:auto;padding-top:14px;font-weight:800;text-decoration:none;color:#fff}
-.price a:after{content:" →"}
+.pnote{margin-top:12px;text-align:center;color:var(--mute);font-size:14px}
 
-/* steps */
-.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.how div{padding:26px;border-radius:24px;background:var(--card);border:1px solid var(--line);position:relative}
-.how div:before{counter-increment:s;content:"0" counter(s);font-family:'Unbounded',sans-serif;font-weight:800;font-size:34px;color:transparent;-webkit-text-stroke:1.5px #7A2A30;display:block;margin-bottom:12px}
-.how b{font-size:18px;display:block}
-.how span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.how div{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.how div:before{counter-increment:s;content:"0" counter(s);font-family:'Unbounded',sans-serif;font-weight:800;font-size:22px;color:transparent;-webkit-text-stroke:1.3px #9A3038;display:block;margin-bottom:6px}
+.how b{font-size:15.5px;display:block}
+.how span{display:block;margin-top:3px;font-size:13.5px;color:var(--mute);line-height:1.4}
 
-/* panels */
-.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:30px;padding:clamp(22px,4vw,46px)}
-.track-top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
-.track-top>div{flex:1 1 380px}
-.track-top h2{font-size:clamp(26px,3.4vw,40px);margin-top:10px}
-.field{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 360px}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3.5vw,36px)}
+.track-top{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.track-top>div{flex:1 1 340px}
+.track-top h2,.calc h2{font-size:clamp(24px,3vw,34px);margin-top:8px}
+.field{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 340px}
 .field input{flex:1 1 200px}
-input,select,textarea{width:100%;min-height:54px;padding:0 16px;border-radius:14px;border:1px solid var(--line2);background:#1B1113;color:#fff;font:700 16px 'Manrope',sans-serif}
+input,select,textarea{width:100%;min-height:52px;padding:0 15px;border-radius:13px;border:1px solid var(--line2);background:#1B1113;color:#fff;font:700 16px 'Manrope',sans-serif}
 input::placeholder,textarea::placeholder{color:#7F6C6D;font-weight:600}
-textarea{padding:14px 16px;min-height:96px;resize:vertical;font-weight:600}
-label{font-size:14px;font-weight:700;color:#D4C1C2;display:block;margin-bottom:8px}
-.status{margin-top:26px}
-.status .msg{padding:16px 20px;border-radius:14px;background:#2A1517;color:#FFB3B6;font-weight:600}
-.steps{margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.step{border-radius:16px;padding:14px;background:#140C0E;border:1px solid #2E2224;color:#8F7F80;font-weight:800;font-size:15px}
-.step .dot{width:30px;height:30px;border-radius:15px;background:#2E2224;display:grid;place-items:center;font-size:14px;margin-bottom:8px}
+textarea{padding:13px 15px;min-height:80px;resize:vertical;font-weight:600}
+label{font-size:14px;font-weight:700;color:#D4C1C2;display:block;margin-bottom:7px}
+.status{margin-top:20px}
+.status .msg{padding:14px 18px;border-radius:13px;background:#2A1517;color:#FFB3B6;font-weight:600}
+.steps{margin-top:16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.step{border-radius:14px;padding:12px;background:#140C0E;border:1px solid #2E2224;color:#8F7F80;font-weight:800;font-size:14px}
+.step .dot{width:28px;height:28px;border-radius:14px;background:#2E2224;display:grid;place-items:center;font-size:13px;margin-bottom:6px}
 .step.done{color:#fff;border-color:#5A2A2E}.step.done .dot{background:var(--hot);color:#1A0709}
 .step.now{background:var(--red);border-color:var(--hot);color:#fff}.step.now .dot{background:#fff;color:var(--red)}
-.calc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
-.calc h2{font-size:clamp(26px,3.4vw,40px);margin-top:10px}
-.rug{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) 46px;gap:10px;align-items:end;padding:14px;border-radius:18px;background:#140C0E;border:1px solid #2E2224;margin-top:12px}
+.calc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.rug{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) 46px;gap:10px;align-items:end;padding:12px;border-radius:16px;background:#140C0E;border:1px solid #2E2224;margin-top:10px}
 .rug .n{font-weight:800;color:var(--soft);align-self:center}
 .rug .sum{text-align:right}.rug .sum small{display:block;font-size:12px;color:#A99596;font-weight:700}.rug .sum b{white-space:nowrap}
-.x{width:46px;height:54px;border-radius:14px;border:1px solid var(--line2);background:transparent;color:var(--soft);font-size:22px;cursor:pointer}
-.add{margin-top:14px;min-height:50px;padding:0 20px;border-radius:14px;border:1px dashed #5A3B3E;background:transparent;color:#fff;font:700 15px 'Manrope',sans-serif;cursor:pointer}
-.total{background:linear-gradient(160deg,#C8101B,#6A080E);border-radius:30px;padding:34px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px rgba(200,16,27,.25)}
+.x{width:46px;height:52px;border-radius:13px;border:1px solid var(--line2);background:transparent;color:var(--soft);font-size:22px;cursor:pointer}
+.add{margin-top:12px;min-height:48px;padding:0 18px;border-radius:13px;border:1px dashed #5A3B3E;background:transparent;color:#fff;font:700 15px 'Manrope',sans-serif;cursor:pointer}
+.total{background:linear-gradient(160deg,#C8101B,#6A080E);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:8px}
 .total small{color:#FFE3E4;font-weight:700;font-size:14px}
-.total .big{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.1;white-space:nowrap}
+.total .big{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.1;white-space:nowrap}
 .total p{font-size:13px;color:#FFE3E4}
 
-/* reviews */
-.revs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:820px;margin:0 auto}
-
-/* order */
-.order{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
-.order h2{font-size:clamp(28px,4vw,46px);margin-top:12px}
-.contact{margin-top:26px;display:flex;flex-direction:column;gap:12px}
-.contact a,.contact div{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:#fff;font-weight:800;text-decoration:none;font-size:17px}
-.contact a:hover{border-color:#6A2A2F}
-.contact em{font-style:normal;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;color:#fff;white-space:nowrap}
-.e-tg{background:#1E5BA8}.e-ig{background:linear-gradient(90deg,#8A2BB8,#D6286C,#F0942B)}.e-tel{background:#8E3B10}.e-gr{background:#14806A}.e-adr{background:#3A2A2D}
-form{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3.5vw,36px);display:flex;flex-direction:column;gap:16px}
+.order{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.order h2{font-size:clamp(26px,3.4vw,40px);margin-top:10px}
+.contact{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.contact a,.contact div{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:#fff;font-weight:800;text-decoration:none;font-size:15px}
+.contact em{font-style:normal;font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.06em}
+form{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seg button{min-height:50px;border-radius:13px;border:1px solid var(--line2);background:#1B1113;color:#D4C1C2;font:700 15px 'Manrope',sans-serif;cursor:pointer}
+.seg button{min-height:48px;border-radius:12px;border:1px solid var(--line2);background:#1B1113;color:#D4C1C2;font:700 15px 'Manrope',sans-serif;cursor:pointer}
 .seg button[aria-pressed="true"]{background:linear-gradient(135deg,#E0141F,#9E0B14);border-color:#E0303A;color:#fff}
-.out{display:none;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:30px}
-.out pre{white-space:pre-wrap;background:#1B1113;border-radius:14px;padding:14px;font:600 15px/1.6 'Manrope',sans-serif;margin:14px 0}
+.out{display:none;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px}
+.out pre{white-space:pre-wrap;background:#1B1113;border-radius:13px;padding:14px;font:600 15px/1.6 'Manrope',sans-serif;margin:14px 0}
 
-/* faq */
-.faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 22px}
-summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 18px}
+summary{cursor:pointer;list-style:none;padding:15px 0;font-weight:800;display:flex;justify-content:space-between;gap:14px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--hot);font-size:24px;line-height:1}
+summary:after{content:"+";color:var(--hot);font-size:22px;line-height:1}
 details[open] summary:after{content:"−"}
-details p{padding:0 0 20px;color:var(--mute)}
-
-/* map + footer */
-.map{border-radius:30px;overflow:hidden;border:1px solid var(--line2);height:360px;background:#140C0E}
+details p{padding:0 0 15px;color:var(--mute)}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line2);height:260px;background:#140C0E}
 .map iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6)}
+
 footer{border-top:1px solid #261718;background:#090506}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;padding-block:44px}
-.fgrid h4{margin:0 0 12px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--hot)}
-.fgrid a,.fgrid span{display:block;color:#CDB9BA;text-decoration:none;margin-bottom:8px;font-weight:600}
-.fgrid a:hover{color:#fff}
-.copy{border-top:1px solid #1E1214;padding-block:18px;color:#7F6C6D;font-size:13px}
-.fab{position:fixed;right:18px;bottom:18px;z-index:15;width:62px;height:62px;border-radius:31px;background:linear-gradient(135deg,#2AA3E8,#1E5BA8);display:grid;place-items:center;box-shadow:0 10px 30px rgba(30,91,168,.5)}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 30px;padding-block:28px;align-items:center}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
+.flinks a,.flinks span{color:#CDB9BA;text-decoration:none;font-weight:600;font-size:14px}
+.copy{border-top:1px solid #1E1214;padding-block:14px;color:#7F6C6D;font-size:13px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:15;width:58px;height:58px;border-radius:29px;background:linear-gradient(135deg,#2AA3E8,#1E5BA8);display:grid;place-items:center;box-shadow:0 10px 30px rgba(30,91,168,.5)}
 .fab:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(42,163,232,.45);animation:pulse 2.2s infinite}
 @keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.25);opacity:0}}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
 
-@media(max-width:1000px){nav.main{display:none}.burger{display:grid}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.hero,.calc,.order{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:1fr}}
-@media(max-width:600px){.reels,.revs,.how{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stats div{padding:12px}.rug{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px}.rug .n{grid-column:1/-1}.rug .sum{grid-column:1/-1;text-align:left}.two{grid-template-columns:minmax(0,1fr)}.hright .call{display:none}.brand b{font-size:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq,.fab:after{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:1000px){nav.main{display:none}.burger{display:grid}.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero,.calc,.order{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.ba{max-width:420px}}
+@media(max-width:640px){
+ .reels{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;margin-inline:calc(-1 * max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none}
+ .reels::-webkit-scrollbar{display:none}
+ .reel{flex:0 0 58%;scroll-snap-align:start}
+ .revs .reel{flex-basis:46%}
+ .prices{grid-template-columns:minmax(0,1fr)}
+ .rug{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px}.rug .n{grid-column:1/-1}.rug .sum{grid-column:1/-1;text-align:left}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .hright .call{display:none}.brand b{font-size:17px}.brand img{width:40px;height:40px}
+ .stats div{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq,.fab:after{animation:none}}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap bar">
-<a class="brand" href="#top"><img src="img/logo.png" alt="Baraka logotipi"><span><b>BARAKA</b><small>GILAM YUVISH</small></span></a>
-<nav class="main" aria-label="Asosiy menyu"><a href="#videolar">Videolar</a><a href="#narxlar">Narxlar</a><a href="#kuzatish">Gilamim qayerda?</a><a href="#kalkulyator">Kalkulyator</a><a href="#buyurtma">Aloqa</a></nav>
+<a class="brand" href="#top"><img src="img/logo.png" alt="Baraka"><span><b>BARAKA</b><small data-i="brand">GILAM YUVISH</small></span></a>
+<nav class="main" aria-label="Menyu"><a href="#videolar" data-i="n1">Videolar</a><a href="#narxlar" data-i="n2">Narxlar</a><a href="#kuzatish" data-i="n3">Gilamim qayerda?</a><a href="#kalkulyator" data-i="n4">Kalkulyator</a><a href="#buyurtma" data-i="n5">Aloqa</a></nav>
 <div class="hright">
-<a class="icon-btn" href="tel:+998880360060" aria-label="Qo'ng'iroq qilish: 88 036 00 60"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8A90" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-<a class="btn red sm call" href="#buyurtma">Buyurtma</a>
-<button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menyuni ochish"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-lang="uz" aria-pressed="true">UZ</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+<a class="icon-btn" href="tel:+998880360060" aria-label="88 036 00 60"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FF8A90" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<a class="btn red sm call" href="#buyurtma" data-i="hb">Buyurtma</a>
+<button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menyu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 </div>
-<nav class="wrap mnav" id="mnav" aria-label="Mobil menyu"><a href="#videolar">Videolar</a><a href="#narxlar">Narxlar</a><a href="#kuzatish">Gilamim qayerda?</a><a href="#kalkulyator">Kalkulyator</a><a href="#buyurtma">Buyurtma va aloqa</a></nav>
+<nav class="wrap mnav" id="mnav" aria-label="Menyu"><a href="#videolar" data-i="n1">Videolar</a><a href="#narxlar" data-i="n2">Narxlar</a><a href="#kuzatish" data-i="n3">Gilamim qayerda?</a><a href="#kalkulyator" data-i="n4">Kalkulyator</a><a href="#buyurtma" data-i="n5">Aloqa</a></nav>
 </header>
 
 <main id="top">
 <div class="hero-bg"><div class="wrap hero">
 <div>
-<span class="pill"><i></i>Samarqand bo'ylab bepul olib ketamiz</span>
-<h1 class="disp">Gilamingizni <span class="grad">yangidek</span> qilib qaytaramiz</h1>
-<p class="lead">Gilam, parda, adyol, ko'rpa, matras va yumshoq mebel. Uyingizdan olib ketamiz, chuqur yuvamiz, quritib, qadoqlab yetkazib beramiz.</p>
-<div class="row" style="margin-top:30px"><a class="btn red" href="#buyurtma">Hozir buyurtma berish</a><a class="btn ghost" href="https://t.me/barakagilam_yuvish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7CC6F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Telegram orqali</a></div>
-<div class="stats"><div><b>12 000</b><span>so'm / 1 m²</span></div><div><b>4 kun</b><span>tayyor bo'ladi</span></div><div><b>0 so'm</b><span>olib ketish</span></div></div>
+<span class="pill"><i></i><span data-i="pill">Samarqand bo'ylab bepul olib ketamiz</span></span>
+<h1 class="disp" data-i="h1">Gilamingizni <span class="grad">yangidek</span> qilib qaytaramiz</h1>
+<p class="lead" data-i="lead">Gilam, parda, adyol, ko'rpa, matras va yumshoq mebel. Uyingizdan olib ketamiz, chuqur yuvamiz, quritib, qadoqlab yetkazib beramiz.</p>
+<div class="row" style="margin-top:26px"><a class="btn red" href="#buyurtma" data-i="cta">Hozir buyurtma berish</a><a class="btn ghost" href="https://t.me/barakagilam_yuvish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7CC6F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span data-i="tg">Telegram orqali</span></a></div>
+<div class="stats"><div><b>12 000</b><span data-i="s1">so'm / 1 m²</span></div><div><b data-i="s2b">4 kun</b><span data-i="s2">tayyor bo'ladi</span></div><div><b data-i="s3b">0 so'm</b><span data-i="s3">olib ketish</span></div></div>
 </div>
 <div>
 <div class="ba" id="ba">
-<img src="img/oldin.jpg" alt="Yuvishdan oldin: kir va dog'li gilam">
-<img class="after" id="after" src="img/keyin.jpg" alt="Yuvilgandan keyin: toza gilam">
+<img src="img/oldin.jpg" alt="Oldin / До">
+<img class="after" id="after" src="img/keyin.jpg" alt="Keyin / После">
 <div class="line" id="baLine"></div><div class="knob" id="baKnob" aria-hidden="true">⇆</div>
-<span class="tag" style="left:16px">KEYIN</span><span class="tag" style="right:16px">OLDIN</span>
-<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Oldin va keyin rasmini surish">
+<span class="tag" style="left:14px" data-i="after">KEYIN</span><span class="tag" style="right:14px" data-i="before">OLDIN</span>
+<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Oldin / keyin">
 </div>
-<p class="note">Surib ko'ring: yuvishdan oldin va keyin</p>
+<p class="note" data-i="banote">Surib ko'ring: yuvishdan oldin va keyin</p>
 </div>
 </div></div>
 
-<div class="strip" aria-hidden="true"><div class="marq">
-<span>🚚 Bepul olib ketish va yetkazish</span><span>🧼 Chuqur yuvish</span><span>🌬 To'liq quritish</span><span>📦 Qadoqlab topshiramiz</span><span>📍 Samarqand, Super yo'li</span><span>☎️ 88 036 00 60</span>
-<span>🚚 Bepul olib ketish va yetkazish</span><span>🧼 Chuqur yuvish</span><span>🌬 To'liq quritish</span><span>📦 Qadoqlab topshiramiz</span><span>📍 Samarqand, Super yo'li</span><span>☎️ 88 036 00 60</span>
-</div></div>
+<div class="strip" aria-hidden="true"><div class="marq" id="marq"></div></div>
 
 <section id="videolar"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">Blogerlar Baraka haqida</div><h2 class="disp">Minglab odam ko'rgan videolar</h2><p>Blogerlar Baraka xizmatini o'zi sinab ko'rdi. Videoni bosing, shu yerning o'zida ko'rasiz.</p></div>
+<div class="sec-head"><div class="eyebrow" data-i="v_e">Blogerlar Baraka haqida</div><h2 class="disp" data-i="v_h">Minglab odam ko'rgan videolar</h2></div>
 <div class="reels" id="reels"></div>
-<div class="reels-cta"><a class="btn ghost" href="https://www.instagram.com/baraka_gilam_yuvish/">Barcha videolar: @baraka_gilam_yuvish</a></div>
 </div></section>
 
-<section id="narxlar" style="background:var(--bg2)"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">Narxlar</div><h2 class="disp">Hamyonbop va ochiq narxlar</h2><p>Shahar bo'ylab olib ketish va yetkazib berish bepul.</p></div>
-<div class="prices">
-<div class="price top reveal"><span class="badge">Eng ko'p</span><div class="ic">🧼</div><h3>Gilam yuvish</h3><div class="p">12 000 <small>so'm / m²</small></div><p class="d">Chuqur yuvish, dog' va hidni ketkazish, quritish.</p><a href="#kalkulyator">Narxini hisoblash</a></div>
-<div class="price reveal"><div class="ic">🪟</div><h3>Parda yuvish</h3><div class="p">12 000–25 000 <small>so'm / m²</small></div><p class="d">Matosiga mos, ehtiyotkor yuvish.</p><a href="#buyurtma" data-svc="Parda">Buyurtma berish</a></div>
-<div class="price reveal"><div class="ic">🛏</div><h3>Ko'rpa yuvish</h3><div class="p">70 000 <small>so'm</small></div><p class="d">Ichigacha yuvib, yumshoq holda qaytaramiz.</p><a href="#buyurtma" data-svc="Ko'rpa">Buyurtma berish</a></div>
-<div class="price reveal"><div class="ic">🧺</div><h3>Adyol yuvish</h3><div class="p">60 000 <small>so'm</small></div><p class="d">Toza, xushbo'y va yumshoq.</p><a href="#buyurtma" data-svc="Adyol">Buyurtma berish</a></div>
-<div class="price reveal"><div class="ic">🧵</div><h3>Ko'rpacha yuvish</h3><div class="p">47 000 <small>so'm / dona</small></div><p class="d">1–2 metrli donasi. 2 metrdan uzuni — metri 23 000 so'm.</p><a href="#buyurtma" data-svc="Ko'rpacha">Buyurtma berish</a></div>
-<div class="price reveal"><div class="ic">🛌</div><h3>Yostiq yuvish</h3><div class="p">20 000–25 000 <small>so'm</small></div><p class="d">Chang va hiddan tozalash.</p><a href="#buyurtma" data-svc="Yostiq">Buyurtma berish</a></div>
-<div class="price reveal"><div class="ic">🛏</div><h3>Matras yuvish</h3><div class="p">150 000 <small>so'm</small></div><p class="d">1 kishilik — 150 000, 2 kishilik — 250 000 so'm.</p><a href="#buyurtma" data-svc="Matras">Buyurtma berish</a></div>
-<div class="price reveal"><div class="ic">🛋</div><h3>Divan va stul</h3><div class="p">Kelishilgan <small>narxda</small></div><p class="d">Yumshoq mebelni joyida tozalaymiz.</p><a href="#buyurtma" data-svc="Mebel">Buyurtma berish</a></div>
-<div class="price reveal"><div class="ic">🏠</div><h3>Uy tozalash</h3><div class="p">250 000 <small>so'm</small></div><p class="d">Uyni to'liq yig'ishtirib, tozalab beramiz.</p><a href="#buyurtma" data-svc="Uy tozalash">Buyurtma berish</a></div>
-</div>
+<section id="narxlar" class="alt"><div class="wrap">
+<div class="sec-head"><div class="eyebrow" data-i="p_e">Narxlar</div><h2 class="disp" data-i="p_h">Hamyonbop va ochiq narxlar</h2></div>
+<div class="prices" id="prices"></div>
+<p class="pnote" data-i="p_n">🚚 Shahar bo'ylab olib ketish va yetkazib berish bepul</p>
 </div></section>
 
 <section id="jarayon"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">Qanday ishlaymiz</div><h2 class="disp">4 oddiy qadam</h2></div>
+<div class="sec-head"><div class="eyebrow" data-i="h_e">Qanday ishlaymiz</div><h2 class="disp" data-i="h_h">4 oddiy qadam</h2></div>
 <div class="how">
-<div class="reveal"><b>Buyurtma berasiz</b><span>Saytdan, Telegram'dan yoki 88 036 00 60 ga qo'ng'iroq qilib.</span></div>
-<div class="reveal"><b>Bepul olib ketamiz</b><span>Haydovchimiz kelishilgan vaqtda uyingizga keladi.</span></div>
-<div class="reveal"><b>Yuvamiz va quritamiz</b><span>Har bir buyum turiga mos usulda chuqur yuvamiz.</span></div>
-<div class="reveal"><b>Qadoqlab yetkazamiz</b><span>Toza, qadoqlangan holda eshigingizgacha olib boramiz.</span></div>
+<div><b data-i="h1b">Buyurtma berasiz</b><span data-i="h1s">Saytdan, Telegram'dan yoki qo'ng'iroq qilib.</span></div>
+<div><b data-i="h2b">Bepul olib ketamiz</b><span data-i="h2s">Haydovchimiz kelishilgan vaqtda keladi.</span></div>
+<div><b data-i="h3b">Yuvamiz va quritamiz</b><span data-i="h3s">Har bir buyumga mos usulda.</span></div>
+<div><b data-i="h4b">Qadoqlab yetkazamiz</b><span data-i="h4s">Toza holda eshigingizgacha.</span></div>
 </div>
 </div></section>
 
-<section id="kuzatish" style="padding-top:0"><div class="wrap"><div class="panel reveal">
+<section id="kuzatish" style="padding-top:0"><div class="wrap"><div class="panel">
 <div class="track-top">
-<div><div class="eyebrow">Buyurtmani kuzatish</div><h2 class="disp">Gilamim qayerda?</h2><p style="margin-top:8px;color:var(--mute)">Kvitansiyadagi buyurtma raqamini kiriting — gilamingiz qaysi bosqichda ekanini ko'rasiz.</p></div>
-<form class="field" id="trackForm" style="background:none;border:0;padding:0;flex-direction:row;border-radius:0"><label for="code" style="position:absolute;left:-9999px">Buyurtma raqami</label><input id="code" inputmode="numeric" autocomplete="off" placeholder="Masalan: 1936"><button class="btn red" type="submit">Tekshirish</button></form>
+<div><div class="eyebrow" data-i="t_e">Buyurtmani kuzatish</div><h2 class="disp" data-i="n3">Gilamim qayerda?</h2><p style="margin-top:6px;color:var(--mute)" data-i="t_p">Kvitansiyadagi buyurtma raqamini kiriting — gilamingiz qaysi bosqichda ekanini ko'rasiz.</p></div>
+<form class="field" id="trackForm" style="background:none;border:0;padding:0;flex-direction:row;border-radius:0"><label for="code" style="position:absolute;left:-9999px" data-i="t_l">Buyurtma raqami</label><input id="code" inputmode="numeric" autocomplete="off" placeholder="1936"><button class="btn red" type="submit" data-i="t_b">Tekshirish</button></form>
 </div>
 <div class="status" id="status" aria-live="polite"></div>
 <p class="note" id="upd" style="text-align:left"></p>
 </div></div></section>
 
 <section id="kalkulyator" style="padding-top:0"><div class="wrap calc">
-<div class="panel reveal">
-<div class="eyebrow">Kalkulyator</div><h2 class="disp">Narxni o'zingiz hisoblang</h2>
-<p style="margin-top:8px;color:var(--mute)">Gilamning enini va bo'yini metrda kiriting. 1 m² — 12 000 so'm.</p>
+<div class="panel">
+<div class="eyebrow" data-i="n4">Kalkulyator</div><h2 class="disp" data-i="c_h">Narxni o'zingiz hisoblang</h2>
+<p style="margin-top:6px;color:var(--mute)" data-i="c_p">Gilamning enini va bo'yini metrda kiriting. 1 m² — 12 000 so'm.</p>
 <div id="rugs"></div>
-<button class="add" id="addRug" type="button">+ Yana gilam qo'shish</button>
+<button class="add" id="addRug" type="button" data-i="c_add">+ Yana gilam qo'shish</button>
 </div>
-<div class="total reveal">
-<small>Jami maydon</small><div class="big" id="tArea">0 m²</div>
+<div class="total">
+<small data-i="c_a">Jami maydon</small><div class="big" id="tArea">0 m²</div>
 <div style="height:1px;background:rgba(255,255,255,.25)"></div>
-<small>Jami narx</small><div class="big" id="tSum">0 so'm</div>
-<p>Taxminiy narx. Aniq summa gilam sexda o'lchangandan keyin aytiladi.</p>
-<a class="btn white" href="#buyurtma" style="margin-top:auto">Buyurtma berish</a>
+<small data-i="c_s">Jami narx</small><div class="big" id="tSum">0 so'm</div>
+<p data-i="c_n">Taxminiy narx. Aniq summa gilam sexda o'lchangandan keyin aytiladi.</p>
+<a class="btn white" href="#buyurtma" style="margin-top:auto" data-i="cta2">Buyurtma berish</a>
 </div>
 </div></section>
 
-<section id="fikrlar" style="background:var(--bg2)"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">Mijozlar fikri</div><h2 class="disp">Mijozlarimiz o'zi aytadi</h2><p>Gilamini Barakaga bergan mijozlarimizning video fikrlari.</p></div>
-<div class="revs" id="revs"></div>
+<section id="fikrlar" class="alt"><div class="wrap">
+<div class="sec-head"><div class="eyebrow" data-i="r_e">Mijozlar fikri</div><h2 class="disp" data-i="r_h">Mijozlarimiz o'zi aytadi</h2></div>
+<div class="reels revs" id="revs"></div>
 </div></section>
 
 <section id="buyurtma"><div class="wrap order">
-<div class="reveal">
-<div class="eyebrow">Buyurtma</div>
-<h2 class="disp">Buyurtmani 30 soniyada bering</h2>
-<p class="lead">Formani to'ldiring — zakazingiz darhol operatorlarimizga boradi va ular siz bilan bog'lanib, vaqtni kelishadi. Yoki to'g'ridan-to'g'ri yozing:</p>
+<div>
+<div class="eyebrow" data-i="o_e">Buyurtma</div>
+<h2 class="disp" data-i="o_h">Buyurtmani 30 soniyada bering</h2>
+<p class="lead" data-i="o_p">Formani to'ldiring — operatorimiz siz bilan bog'lanib, vaqtni kelishadi. Yoki to'g'ridan-to'g'ri yozing:</p>
 <div class="contact">
-<a href="tel:+998880360060"><em class="e-tel">Telefon</em>88 036 00 60</a>
-<a href="https://t.me/barakagilam_yuvish"><em class="e-tg">Telegram</em>@barakagilam_yuvish</a>
-<a href="https://www.instagram.com/baraka_gilam_yuvish/"><em class="e-ig">Instagram</em>@baraka_gilam_yuvish</a>
-<a href="https://t.me/baraka_gilam_yuvish123"><em class="e-gr">Guruh</em>Telegram guruhimiz</a>
-<div><em class="e-adr">Manzil</em>Samarqand, Super yo'li</div>
+<a href="tel:+998880360060"><em data-i="k_tel">Telefon</em>88 036 00 60</a>
+<a href="https://t.me/barakagilam_yuvish"><em>Telegram</em>@barakagilam_yuvish</a>
+<a href="https://www.instagram.com/baraka_gilam_yuvish/"><em>Instagram</em>@baraka_gilam_yuvish</a>
+<a href="https://t.me/baraka_gilam_yuvish123"><em data-i="k_gr">Telegram guruh</em><span data-i="k_grt">Guruhga qo'shiling</span></a>
+<div style="grid-column:1/-1"><em data-i="k_adr">Manzil</em><span data-i="adr">Samarqand, Super yo'li</span></div>
 </div>
 </div>
-<div class="reveal">
+<div>
 <form id="orderForm">
 <div class="two">
-<div><label for="fName">Ismingiz</label><input id="fName" autocomplete="name" placeholder="Masalan: Aziza" required></div>
-<div><label for="fTel">Telefon raqam</label><input id="fTel" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></div>
+<div><label for="fName" data-i="f_n">Ismingiz</label><input id="fName" autocomplete="name" placeholder="Aziza" required></div>
+<div><label for="fTel" data-i="f_t">Telefon raqam</label><input id="fTel" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></div>
 </div>
-<div><label for="fSvc">Xizmat turi</label><select id="fSvc"><option>Gilam yuvish</option><option>Parda</option><option>Ko'rpa</option><option>Adyol</option><option>Ko'rpacha</option><option>Yostiq</option><option>Matras</option><option>Mebel</option><option>Uy tozalash</option><option>Bir nechta xizmat</option></select></div>
-<div><label id="cntL">Nechta buyum?</label><div class="seg" role="group" aria-labelledby="cntL" id="cnt"><button type="button" aria-pressed="false">1–2 ta</button><button type="button" aria-pressed="false">3–5 ta</button><button type="button" aria-pressed="false">6+ ta</button></div></div>
-<div><label for="fAdr">Manzil</label><input id="fAdr" autocomplete="street-address" placeholder="Mahalla, ko'cha, uy"></div>
-<div><label for="fNote">Izoh (ixtiyoriy)</label><textarea id="fNote" placeholder="Qulay vaqt yoki qo'shimcha izoh"></textarea></div>
+<div><label for="fSvc" data-i="f_s">Xizmat turi</label><select id="fSvc"></select></div>
+<div><label id="cntL" data-i="f_c">Nechta buyum?</label><div class="seg" role="group" aria-labelledby="cntL" id="cnt"><button type="button" aria-pressed="false" data-i="c1">1–2 ta</button><button type="button" aria-pressed="false" data-i="c2">3–5 ta</button><button type="button" aria-pressed="false" data-i="c3">6+ ta</button></div></div>
+<div><label for="fAdr" data-i="f_a">Manzil</label><input id="fAdr" autocomplete="street-address"></div>
+<div><label for="fNote" data-i="f_z">Izoh (ixtiyoriy)</label><textarea id="fNote"></textarea></div>
 <input name="website" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-<button class="btn red" type="submit" id="sendBtn">Buyurtma berish</button>
+<button class="btn red" type="submit" id="sendBtn" data-i="cta2">Buyurtma berish</button>
 <p class="note" id="sendErr" style="display:none;color:#FFB3B6;text-align:left"></p>
 </form>
-<div class="out" id="ok"><b style="font-size:22px">Rahmat! Zakazingiz qabul qilindi ✓</b><p style="color:var(--mute);margin-top:8px">Operatorimiz tez orada siz bilan bog'lanadi. Shoshilinch bo'lsa: 88 036 00 60.</p><button class="btn ghost" id="againBtn" type="button" style="margin-top:18px">Yana zakaz berish</button></div>
+<div class="out" id="ok"><b style="font-size:21px" data-i="ok1">Rahmat! Zakazingiz qabul qilindi ✓</b><p style="color:var(--mute);margin-top:8px" data-i="ok2">Operatorimiz tez orada siz bilan bog'lanadi. Shoshilinch bo'lsa: 88 036 00 60.</p><button class="btn ghost" id="againBtn" type="button" style="margin-top:16px" data-i="ok3">Yana zakaz berish</button></div>
 <div class="out" id="out">
-<b style="font-size:18px">Xabaringiz tayyor</b>
-<p style="color:var(--mute);margin-top:6px">Nusxa oling va Telegram'da bizga yuboring yoki 88 036 00 60 ga qo'ng'iroq qiling.</p>
+<b style="font-size:18px" data-i="m1">Xabaringiz tayyor</b>
+<p style="color:var(--mute);margin-top:6px" data-i="m2">Nusxa oling va Telegram'da bizga yuboring yoki 88 036 00 60 ga qo'ng'iroq qiling.</p>
 <pre id="msg"></pre>
-<div class="row"><button class="btn white" id="copyBtn" type="button">Nusxa olish</button><a class="btn ghost" href="https://t.me/barakagilam_yuvish">Telegram'ni ochish</a><button class="btn ghost" id="backBtn" type="button">Tahrirlash</button></div>
+<div class="row"><button class="btn white" id="copyBtn" type="button" data-i="m3">Nusxa olish</button><a class="btn ghost" href="https://t.me/barakagilam_yuvish">Telegram</a><button class="btn ghost" id="backBtn" type="button" data-i="m4">Tahrirlash</button></div>
 </div>
 </div>
 </div></section>
 
 <section id="savollar" style="padding-top:0"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">Savollar</div><h2 class="disp">Ko'p beriladigan savollar</h2></div>
-<div class="faq">
-<details><summary>Olib ketish va yetkazib berish pullikmi?</summary><p>Yo'q. Samarqand shahri bo'ylab gilamni olib ketish va qaytarib yetkazish bepul.</p></details>
-<details><summary>Gilam qancha vaqtda tayyor bo'ladi?</summary><p>Odatda 4 kun ichida: yuvish, to'liq quritish va qadoqlash shu muddatga kiradi. Aniq vaqtni operator aytadi.</p></details>
-<details><summary>Narx qanday hisoblanadi?</summary><p>Gilam kvadrat metr bo'yicha: 1 m² — 12 000 so'm. Gilam sexda o'lchanadi va aniq summa aytiladi. Taxminiy narxni yuqoridagi kalkulyatorda hisoblang.</p></details>
-<details><summary>Gilamim qaysi bosqichda ekanini qanday bilaman?</summary><p>Kvitansiyadagi buyurtma raqamini "Gilamim qayerda?" bo'limiga kiriting. Holatlar kuniga 2 marta yangilanadi.</p></details>
-<details><summary>Divan yoki mebelni uyda tozalaysizmi?</summary><p>Ha, divan va stullarni yuvamiz, narxi kelishilgan holda belgilanadi. Batafsil: 88 036 00 60.</p></details>
-</div>
+<div class="sec-head"><div class="eyebrow" data-i="q_e">Savollar</div><h2 class="disp" data-i="q_h">Ko'p beriladigan savollar</h2></div>
+<div class="faq" id="faq"></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="map reveal"><iframe title="Baraka gilam yuvish xaritada — Samarqand, Super yo'li" loading="lazy" src="https://maps.google.com/maps?q=Super%20yo'li%2C%20Samarqand&z=13&output=embed"></iframe></div>
+<div class="map"><iframe title="Baraka — Samarqand, Super yo'li" loading="lazy" src="https://maps.google.com/maps?q=Super%20yo'li%2C%20Samarqand&z=13&output=embed"></iframe></div>
 </div></section>
 </main>
 
 <footer>
 <div class="wrap fgrid">
-<div><a class="brand" href="#top" style="margin-bottom:14px"><img src="img/logo.png" alt=""><span><b>BARAKA</b><small>GILAM YUVISH</small></span></a><span style="max-width:340px">Samarqandda gilam, parda, adyol, ko'rpa va mebel yuvish. Bepul olib ketamiz va yetkazamiz.</span></div>
-<div><h4>Bo'limlar</h4><a href="#narxlar">Narxlar</a><a href="#kuzatish">Gilamim qayerda?</a><a href="#kalkulyator">Kalkulyator</a><a href="#buyurtma">Buyurtma</a></div>
-<div><h4>Aloqa</h4><a href="tel:+998880360060">88 036 00 60</a><a href="https://t.me/barakagilam_yuvish">Telegram: @barakagilam_yuvish</a><a href="https://www.instagram.com/baraka_gilam_yuvish/">Instagram: @baraka_gilam_yuvish</a><a href="https://t.me/baraka_gilam_yuvish123">Telegram guruh</a><span>Samarqand, Super yo'li</span></div>
+<a class="brand" href="#top"><img src="img/logo.png" alt=""><span><b>BARAKA</b><small data-i="brand">GILAM YUVISH</small></span></a>
+<div class="flinks"><a href="tel:+998880360060">88 036 00 60</a><a href="https://t.me/barakagilam_yuvish">Telegram</a><a href="https://www.instagram.com/baraka_gilam_yuvish/">Instagram</a><a href="https://t.me/baraka_gilam_yuvish123" data-i="k_gr">Telegram guruh</a><span data-i="adr">Samarqand, Super yo'li</span></div>
 </div>
-<div class="wrap copy">© 2026 Baraka gilam yuvish. Barcha huquqlar himoyalangan.</div>
+<div class="wrap copy">© 2026 Baraka gilam yuvish</div>
 </footer>
-<a class="fab" href="https://t.me/barakagilam_yuvish" aria-label="Telegram orqali yozish"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></a>
+<a class="fab" href="https://t.me/barakagilam_yuvish" aria-label="Telegram"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></a>
 
 <script src="holatlar.js"></script>
 <script>
@@ -368,28 +338,87 @@ const HOLATLAR = window.HOLATLAR || {};
 const YANGILANGAN = window.YANGILANGAN || '';
 const PRICE = 12000;
 const ZAKAZ_URL = 'https://script.google.com/macros/s/AKfycbxBEIRKPrBVi-k4vyfnk-6mRgBHi9ZeTlTHmFbBdPgH5vYFPE_wspC9BO9JkulQUq3JYQ/exec';
-const stages = ['Qabul qilindi','Olib kelinmoqda','Yuvilmoqda','Quridi','Qadoqlandi','Topshirildi'];
-const notes = ["Buyurtmangiz qabul qilindi. Haydovchimiz gilamni olib ketish uchun keladi.","Haydovchimiz gilamingizni sexga olib kelmoqda.",'Gilamingiz sexda, hozir yuvilmoqda.','Gilamingiz yuvildi va quridi. Endi qadoqlanadi.','Gilamingiz qadoqlandi va tayyor! Tez orada yetkazib beramiz.','Gilamingiz egasiga topshirildi. Rahmat!'];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
-// Instagram videolari (bloger videolari — ko'rishlar soni bo'yicha)
-const REELS = [
-  ['DgC0S7BNcf6', "Gilam yuvish tariflari", '81.8K'],
-  ['DgNDb7-NreZ', "Ko'rpacha yuvish", '45.9K'],
-  ['DgR0jHYtm2c', "Parda yuvish xizmati", '45.8K'],
-  ['DgAe61Nt7sr', "Siz uchun maxsus taklif", '700'],
-  ['DgCwXJlNVhn', "Mijoz bahosi", '604'],
-  ['DgCvCeLta6U', "Og'ir mebellarni ham yuvamiz", '433']
-];
-const REVIEWS = [['DgCQHgctyEy', 'Mijozimiz fikri', '1 178'], ['DgVJ5O5NebQ', 'Mijozimiz fikri', '523']];
-const card = ([c, t, v], hot) => '<article class="reel reveal"><div class="frame"><iframe loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; picture-in-picture" title="' + esc(t) + ' — Instagram video" src="https://www.instagram.com/reel/' + c + '/embed/"></iframe></div><div class="meta"><b>' + esc(t) + '</b><span class="chip' + (hot ? ' hot' : '') + '">👁 ' + v + '</span></div></article>';
-document.getElementById('reels').innerHTML = REELS.map((r, i) => card(r, i < 3)).join('');
-document.getElementById('revs').innerHTML = REVIEWS.map(r => card(r, false)).join('');
+// ===== Ruscha tarjima (o'zbekchasi sahifaning o'zida) =====
+const RU = {
+ brand:'СТИРКА КОВРОВ', n1:'Видео', n2:'Цены', n3:'Где мой ковёр?', n4:'Калькулятор', n5:'Контакты', hb:'Заказать',
+ pill:'Бесплатно забираем по Самарканду', h1:'Вернём ваш ковёр <span class="grad">как новый</span>',
+ lead:'Ковры, шторы, одеяла, курпачи, матрасы и мягкая мебель. Заберём из дома, глубоко постираем, высушим, упакуем и привезём обратно.',
+ cta:'Заказать сейчас', tg:'Через Telegram', s1:'сум / 1 м²', s2b:'4 дня', s2:'срок готовности', s3b:'0 сум', s3:'вывоз', after:'ПОСЛЕ', before:'ДО', banote:'Потяните: до и после стирки',
+ v_e:'Блогеры о Baraka', v_h:'Видео, которые посмотрели тысячи',
+ p_e:'Цены', p_h:'Доступные и честные цены', p_n:'🚚 Бесплатный вывоз и доставка по городу',
+ h_e:'Как мы работаем', h_h:'4 простых шага', h1b:'Вы оставляете заказ', h1s:'На сайте, в Telegram или по телефону.', h2b:'Бесплатно забираем', h2s:'Водитель приедет в удобное время.', h3b:'Стираем и сушим', h3s:'Подходящим способом для каждой вещи.', h4b:'Упаковываем и привозим', h4s:'Чистым — прямо до двери.',
+ t_e:'Отслеживание заказа', t_p:'Введите номер заказа с квитанции — увидите, на каком этапе ваш ковёр.', t_l:'Номер заказа', t_b:'Проверить',
+ c_h:'Рассчитайте цену сами', c_p:'Введите ширину и длину ковра в метрах. 1 м² — 12 000 сум.', c_add:'+ Добавить ещё ковёр', c_a:'Общая площадь', c_s:'Итого', c_n:'Примерная цена. Точную сумму скажем после замера в цехе.', cta2:'Оформить заказ',
+ r_e:'Отзывы клиентов', r_h:'Говорят наши клиенты',
+ o_e:'Заказ', o_h:'Оформите заказ за 30 секунд', o_p:'Заполните форму — оператор свяжется с вами и согласует время. Или напишите напрямую:',
+ k_tel:'Телефон', k_gr:'Группа Telegram', k_grt:'Вступить в группу', k_adr:'Адрес', adr:'Самарканд, Супер йули',
+ f_n:'Ваше имя', f_t:'Номер телефона', f_s:'Услуга', f_c:'Сколько вещей?', c1:'1–2 шт', c2:'3–5 шт', c3:'6+ шт', f_a:'Адрес', f_z:'Комментарий (необязательно)',
+ ok1:'Спасибо! Заказ принят ✓', ok2:'Оператор скоро свяжется с вами. Срочно: 88 036 00 60.', ok3:'Сделать ещё заказ',
+ m1:'Сообщение готово', m2:'Скопируйте и отправьте нам в Telegram или позвоните 88 036 00 60.', m3:'Скопировать', m4:'Изменить',
+ q_e:'Вопросы', q_h:'Частые вопросы'
+};
+const UZ = {};
+document.querySelectorAll('[data-i]').forEach(el => { if (!(el.dataset.i in UZ)) UZ[el.dataset.i] = el.innerHTML; });
 
-// paydo bo'lish animatsiyasi
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
-document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+const D = {
+ uz: {
+  marq:['🚚 Bepul olib ketish va yetkazish','🧼 Chuqur yuvish','🌬 To\'liq quritish','📦 Qadoqlab topshiramiz','📍 Samarqand, Super yo\'li','☎️ 88 036 00 60'],
+  prices:[['🧼','Gilam yuvish','Chuqur yuvish va quritish',"12 000 so'm/m²",1],['🪟','Parda',"Matosiga mos yuvish","12–25 ming/m²"],['🛏',"Ko'rpa",'Ichigacha yuvamiz',"70 000 so'm"],['🧺','Adyol','Toza va yumshoq',"60 000 so'm"],['🧵',"Ko'rpacha","1–2 m donasi; uzuni 23 000/m","47 000 so'm"],['🛌','Yostiq','Chang va hiddan tozalash',"20–25 ming"],['🛏','Matras',"2 kishilik — 250 000","150 000 so'm"],['🛋','Divan va stul','Joyida tozalaymiz','Kelishilgan'],['🏠','Uy tozalash',"To'liq yig'ishtirish","250 000 so'm"]],
+  svc:['Gilam yuvish','Parda',"Ko'rpa",'Adyol',"Ko'rpacha",'Yostiq','Matras','Divan va stul','Uy tozalash','Bir nechta xizmat'],
+  reels:["Gilam yuvish tariflari","Ko'rpacha yuvish","Parda yuvish"], revs:['Mijozimiz fikri','Mijozimiz fikri'],
+  faq:[["Olib ketish va yetkazib berish pullikmi?","Yo'q. Samarqand shahri bo'ylab gilamni olib ketish va qaytarib yetkazish bepul."],["Gilam qancha vaqtda tayyor bo'ladi?","Odatda 4 kun ichida: yuvish, to'liq quritish va qadoqlash shu muddatga kiradi."],["Narx qanday hisoblanadi?","Gilam kvadrat metr bo'yicha: 1 m² — 12 000 so'm. Gilam sexda o'lchanadi va aniq summa aytiladi."],["Gilamim qaysi bosqichda ekanini qanday bilaman?","Kvitansiyadagi raqamni \"Gilamim qayerda?\" bo'limiga kiriting. Holatlar kuniga 2 marta yangilanadi."]],
+  stages:['Qabul qilindi','Olib kelinmoqda','Yuvilmoqda','Quridi','Qadoqlandi','Topshirildi'],
+  notes:["Buyurtmangiz qabul qilindi. Haydovchimiz gilamni olib ketish uchun keladi.","Haydovchimiz gilamingizni sexga olib kelmoqda.",'Gilamingiz sexda, hozir yuvilmoqda.','Gilamingiz yuvildi va quridi. Endi qadoqlanadi.','Gilamingiz qadoqlandi va tayyor! Tez orada yetkazib beramiz.','Gilamingiz egasiga topshirildi. Rahmat!'],
+  upd:'Holatlar kuniga 2 marta yangilanadi. Oxirgi yangilanish: ', empty:'Buyurtma raqamini kiriting.',
+  nf:k=>k+" raqamli buyurtma hozir sexda topilmadi: gilam hali olib kelinmagan yoki allaqachon topshirilgan bo'lishi mumkin. Aniqlash uchun 88 036 00 60 ga qo'ng'iroq qiling.",
+  cancel:k=>k+" raqamli buyurtma bekor qilingan. Savollar bo'lsa, 88 036 00 60 ga qo'ng'iroq qiling.",
+  rug:'gilam', w:'Eni (m)', l:"Bo'yi (m)", som:"so'm", err:"Ism va to'liq telefon raqamini yozing.", sending:'Yuborilmoqda...', copied:'Nusxa olindi ✓', ph:['Aziza','Mahalla, ko\'cha, uy','Qulay vaqt yoki qo\'shimcha izoh']
+ },
+ ru: {
+  marq:['🚚 Бесплатный вывоз и доставка','🧼 Глубокая стирка','🌬 Полная сушка','📦 Отдаём в упаковке','📍 Самарканд, Супер йули','☎️ 88 036 00 60'],
+  prices:[['🧼','Стирка ковров','Глубокая стирка и сушка','12 000 сум/м²',1],['🪟','Шторы','Бережно, по типу ткани','12–25 тыс/м²'],['🛏','Одеяло (ватное)','Стираем насквозь','70 000 сум'],['🧺','Плед / одеяло','Чисто и мягко','60 000 сум'],['🧵','Курпача','1–2 м за штуку; длиннее — 23 000/м','47 000 сум'],['🛌','Подушка','От пыли и запаха','20–25 тыс'],['🛏','Матрас','2-местный — 250 000','150 000 сум'],['🛋','Диван и стулья','Чистим на месте','Договорная'],['🏠','Уборка дома','Полная уборка','250 000 сум']],
+  svc:['Стирка ковров','Шторы','Одеяло','Плед','Курпача','Подушка','Матрас','Диван и стулья','Уборка дома','Несколько услуг'],
+  reels:['Тарифы на стирку ковров','Стирка курпачей','Стирка штор'], revs:['Отзыв клиента','Отзыв клиента'],
+  faq:[['Вывоз и доставка платные?','Нет. По Самарканду забираем и привозим ковры бесплатно.'],['Сколько времени занимает стирка?','Обычно 4 дня: стирка, полная сушка и упаковка.'],['Как считается цена?','Ковры — по квадратным метрам: 1 м² — 12 000 сум. Ковёр измеряют в цехе и называют точную сумму.'],['Как узнать, на каком этапе мой ковёр?','Введите номер с квитанции в разделе «Где мой ковёр?». Статусы обновляются 2 раза в день.']],
+  stages:['Принят','Везём в цех','Стирается','Высох','Упакован','Выдан'],
+  notes:['Заказ принят. Водитель приедет за ковром.','Водитель везёт ваш ковёр в цех.','Ковёр в цехе, сейчас стирается.','Ковёр постиран и высох. Скоро упакуем.','Ковёр упакован и готов! Скоро привезём.','Ковёр выдан владельцу. Спасибо!'],
+  upd:'Статусы обновляются 2 раза в день. Последнее обновление: ', empty:'Введите номер заказа.',
+  nf:k=>'Заказ № '+k+' сейчас не найден в цехе: ковёр ещё не привезли или уже выдали. Уточните по телефону 88 036 00 60.',
+  cancel:k=>'Заказ № '+k+' отменён. Вопросы — по телефону 88 036 00 60.',
+  rug:'ковёр', w:'Ширина (м)', l:'Длина (м)', som:'сум', err:'Укажите имя и полный номер телефона.', sending:'Отправляем...', copied:'Скопировано ✓', ph:['Азиза','Махалля, улица, дом','Удобное время или комментарий']
+ }
+};
+let L = 'uz';
+try { if (localStorage.getItem('baraka_lang') === 'ru') L = 'ru'; } catch (e) {}
+
+// Videolar
+const REELS = [['DgC0S7BNcf6','81.8K'],['DgNDb7-NreZ','45.9K'],['DgR0jHYtm2c','45.8K']];
+const REVS = ['DgCQHgctyEy','DgVJ5O5NebQ'];
+const frame = c => '<div class="frame"><iframe loading="lazy" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture" title="Instagram video" src="https://www.instagram.com/reel/' + c + '/embed/"></iframe></div>';
+document.getElementById('reels').innerHTML = REELS.map(([c, v], i) => '<article class="reel">' + frame(c) + '<div class="meta"><span class="rt" data-n="' + i + '"></span><span class="chip">👁 ' + v + '</span></div></article>').join('');
+document.getElementById('revs').innerHTML = REVS.map((c, i) => '<article class="reel">' + frame(c) + '<div class="meta"><span class="vt" data-n="' + i + '"></span></div></article>').join('');
+
+const svcSel = document.getElementById('fSvc');
+function applyLang() {
+  const d = D[L];
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === L));
+  document.querySelectorAll('[data-i]').forEach(el => { const k = el.dataset.i; el.innerHTML = L === 'ru' && RU[k] ? RU[k] : UZ[k]; });
+  document.getElementById('marq').innerHTML = d.marq.concat(d.marq).map(t => '<span>' + t + '</span>').join('');
+  document.getElementById('prices').innerHTML = d.prices.map(p => '<div class="price' + (p[4] ? ' top' : '') + '"><span class="ic">' + p[0] + '</span><div><h3>' + p[1] + '</h3><small>' + p[2] + '</small></div><span class="p">' + p[3] + '</span></div>').join('');
+  document.querySelectorAll('.rt').forEach(e => e.textContent = d.reels[e.dataset.n]);
+  document.querySelectorAll('.vt').forEach(e => e.textContent = d.revs[e.dataset.n]);
+  document.getElementById('faq').innerHTML = d.faq.map(q => '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>').join('');
+  const cur = svcSel.selectedIndex; svcSel.innerHTML = d.svc.map(s => '<option>' + s + '</option>').join(''); svcSel.selectedIndex = Math.max(0, cur);
+  document.getElementById('fName').placeholder = d.ph[0]; document.getElementById('fAdr').placeholder = d.ph[1]; document.getElementById('fNote').placeholder = d.ph[2];
+  document.getElementById('upd').textContent = d.upd + YANGILANGAN;
+  st.innerHTML = '';
+  drawRugs();
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { L = b.dataset.lang; try { localStorage.setItem('baraka_lang', L); } catch (e) {} applyLang(); }));
 
 // mobil menyu
 const bg = document.getElementById('burger'), mn = document.getElementById('mnav');
@@ -402,17 +431,17 @@ const setBA = v => { af.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; ln.s
 r.addEventListener('input', () => setBA(r.value)); setBA(50);
 
 // kuzatish
-document.getElementById('upd').textContent = 'Holatlar kuniga 2 marta yangilanadi. Oxirgi yangilanish: ' + YANGILANGAN;
 const st = document.getElementById('status');
 document.getElementById('trackForm').addEventListener('submit', e => {
   e.preventDefault();
+  const d = D[L];
   const k = document.getElementById('code').value.replace(/\D/g, '');
-  if (!k) { st.innerHTML = '<p class="msg">Buyurtma raqamini kiriting.</p>'; return; }
-  if (!Object.prototype.hasOwnProperty.call(HOLATLAR, k)) { st.innerHTML = '<p class="msg">' + esc(k) + " raqamli buyurtma hozir sexda topilmadi: gilam hali olib kelinmagan yoki allaqachon topshirilgan bo'lishi mumkin. Aniqlash uchun 88 036 00 60 ga qo'ng'iroq qiling.</p>"; return; }
+  if (!k) { st.innerHTML = '<p class="msg">' + d.empty + '</p>'; return; }
+  if (!Object.prototype.hasOwnProperty.call(HOLATLAR, k)) { st.innerHTML = '<p class="msg">' + esc(d.nf(k)) + '</p>'; return; }
   const cur = HOLATLAR[k];
-  if (cur < 0) { st.innerHTML = '<p class="msg">' + esc(k) + " raqamli buyurtma bekor qilingan. Savollar bo'lsa, 88 036 00 60 ga qo'ng'iroq qiling.</p>"; return; }
-  st.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline"><b class="disp" style="font-size:24px">№ ' + esc(k) + '</b><b style="color:var(--soft);font-size:18px">' + stages[cur] + '</b></div><p style="margin-top:6px;color:#CDB9BA">' + notes[cur] + '</p><div class="steps">' +
-    stages.map((s, i) => '<div class="step ' + (i < cur ? 'done' : i === cur ? 'now' : '') + '"><div class="dot">' + (i < cur ? '✓' : i + 1) + '</div>' + s + '</div>').join('') + '</div>';
+  if (cur < 0) { st.innerHTML = '<p class="msg">' + esc(d.cancel(k)) + '</p>'; return; }
+  st.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline"><b class="disp" style="font-size:22px">№ ' + esc(k) + '</b><b style="color:var(--soft);font-size:17px">' + d.stages[cur] + '</b></div><p style="margin-top:6px;color:#CDB9BA">' + d.notes[cur] + '</p><div class="steps">' +
+    d.stages.map((s, i) => '<div class="step ' + (i < cur ? 'done' : i === cur ? 'now' : '') + '"><div class="dot">' + (i < cur ? '✓' : i + 1) + '</div>' + s + '</div>').join('') + '</div>';
 });
 
 // kalkulyator
@@ -420,19 +449,17 @@ let rugs = [{ id: 1, w: '', l: '' }], nid = 2;
 const box = document.getElementById('rugs');
 const num = v => { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) && x > 0 ? x : 0; };
 const area = g => Math.round(num(g.w) * num(g.l) * 100) / 100;
-const totals = () => { const a = rugs.reduce((t, g) => t + area(g), 0); document.getElementById('tArea').textContent = (Math.round(a * 100) / 100).toString().replace('.', ',') + ' m²'; document.getElementById('tSum').textContent = fmt(a * PRICE) + " so'm"; };
-const drawRugs = () => {
-  box.innerHTML = rugs.map((g, i) => '<div class="rug" data-id="' + g.id + '"><div class="n">' + (i + 1) + '-gilam</div><div><label for="w' + g.id + '">Eni (m)</label><input id="w' + g.id + '" data-f="w" inputmode="decimal" placeholder="2" value="' + esc(g.w) + '"></div><div><label for="l' + g.id + '">Bo\'yi (m)</label><input id="l' + g.id + '" data-f="l" inputmode="decimal" placeholder="3" value="' + esc(g.l) + '"></div><div class="sum"><small id="a' + g.id + '">' + area(g).toString().replace('.', ',') + ' m²</small><b id="s' + g.id + '">' + fmt(area(g) * PRICE) + " so'm</b></div><button class=\"x\" type=\"button\" aria-label=\"Gilamni olib tashlash\">×</button></div>").join('');
+const sq = a => (Math.round(a * 100) / 100).toString().replace('.', ',') + ' m²';
+const totals = () => { const a = rugs.reduce((t, g) => t + area(g), 0); document.getElementById('tArea').textContent = sq(a); document.getElementById('tSum').textContent = fmt(a * PRICE) + ' ' + D[L].som; };
+function drawRugs() {
+  const d = D[L];
+  box.innerHTML = rugs.map((g, i) => '<div class="rug" data-id="' + g.id + '"><div class="n">' + (i + 1) + '-' + d.rug + '</div><div><label for="w' + g.id + '">' + d.w + '</label><input id="w' + g.id + '" data-f="w" inputmode="decimal" placeholder="2" value="' + esc(g.w) + '"></div><div><label for="l' + g.id + '">' + d.l + '</label><input id="l' + g.id + '" data-f="l" inputmode="decimal" placeholder="3" value="' + esc(g.l) + '"></div><div class="sum"><small id="a' + g.id + '">' + sq(area(g)) + '</small><b id="s' + g.id + '">' + fmt(area(g) * PRICE) + ' ' + d.som + '</b></div><button class="x" type="button" aria-label="×">×</button></div>').join('');
   totals();
-};
-box.addEventListener('input', e => { const row = e.target.closest('.rug'); if (!row) return; const g = rugs.find(x => x.id == row.dataset.id); g[e.target.dataset.f] = e.target.value; document.getElementById('a' + g.id).textContent = area(g).toString().replace('.', ',') + ' m²'; document.getElementById('s' + g.id).textContent = fmt(area(g) * PRICE) + " so'm"; totals(); });
+}
+box.addEventListener('input', e => { const row = e.target.closest('.rug'); if (!row) return; const g = rugs.find(x => x.id == row.dataset.id); g[e.target.dataset.f] = e.target.value; document.getElementById('a' + g.id).textContent = sq(area(g)); document.getElementById('s' + g.id).textContent = fmt(area(g) * PRICE) + ' ' + D[L].som; totals(); });
 box.addEventListener('click', e => { if (!e.target.classList.contains('x')) return; const id = e.target.closest('.rug').dataset.id; rugs = rugs.filter(x => x.id != id); if (!rugs.length) rugs = [{ id: nid++, w: '', l: '' }]; drawRugs(); });
 document.getElementById('addRug').addEventListener('click', () => { rugs.push({ id: nid++, w: '', l: '' }); drawRugs(); });
-drawRugs();
 
-// xizmat kartasidan formaga
-const svcSel = document.getElementById('fSvc');
-document.querySelectorAll('[data-svc]').forEach(a => a.addEventListener('click', () => { svcSel.value = a.dataset.svc; }));
 let cnt = '';
 const cntBox = document.getElementById('cnt');
 cntBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cntBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cnt = b.textContent; });
@@ -442,19 +469,20 @@ const of = document.getElementById('orderForm'), out = document.getElementById('
 const okBox = document.getElementById('ok'), errP = document.getElementById('sendErr'), sendBtn = document.getElementById('sendBtn');
 of.addEventListener('submit', async e => {
   e.preventDefault();
+  const d = D[L];
   const v = id => document.getElementById(id).value.trim();
   const a = rugs.reduce((t, g) => t + area(g), 0);
-  const hisob = a > 0 ? (Math.round(a * 100) / 100).toString().replace('.', ',') + ' m², taxminan ' + fmt(a * PRICE) + " so'm" : '';
-  if (!v('fName') || v('fTel').replace(/\D/g, '').length < 9) { errP.textContent = "Ism va to'liq telefon raqamini yozing."; errP.style.display = 'block'; return; }
+  const hisob = a > 0 ? sq(a) + ', taxminan ' + fmt(a * PRICE) + " so'm" : '';
+  if (!v('fName') || v('fTel').replace(/\D/g, '').length < 9) { errP.textContent = d.err; errP.style.display = 'block'; return; }
   errP.style.display = 'none';
-  const izoh = ['Xizmat: ' + v('fSvc'), cnt ? 'Soni: ' + cnt : '', v('fNote')].filter(Boolean).join('. ');
+  const svcUz = D.uz.svc[svcSel.selectedIndex] || v('fSvc');
+  const izoh = ['Xizmat: ' + svcUz, cnt ? 'Soni: ' + cnt : '', L === 'ru' ? 'Til: rus' : '', v('fNote')].filter(Boolean).join('. ');
   let t = 'Assalomu alaykum! Buyurtma:\nIsm: ' + v('fName') + '\nTelefon: ' + v('fTel');
   if (v('fAdr')) t += '\nManzil: ' + v('fAdr');
   t += '\nIzoh: ' + izoh;
   if (hisob) t += '\nKalkulyator: ' + hisob;
   msg.textContent = t;
-  if (!ZAKAZ_URL) { of.style.display = 'none'; out.style.display = 'block'; return; }
-  sendBtn.disabled = true; sendBtn.textContent = 'Yuborilmoqda...';
+  sendBtn.disabled = true; sendBtn.textContent = d.sending;
   try {
     const body = new URLSearchParams({ ism: v('fName'), tel: v('fTel'), manzil: v('fAdr'), izoh, hisob, website: v('fWeb') });
     await fetch(ZAKAZ_URL, { method: 'POST', mode: 'no-cors', body });
@@ -462,14 +490,15 @@ of.addEventListener('submit', async e => {
     of.style.display = 'none'; okBox.style.display = 'block';
   } catch (err) {
     of.style.display = 'none'; out.style.display = 'block';
-  } finally { sendBtn.disabled = false; sendBtn.textContent = 'Buyurtma berish'; }
+  } finally { sendBtn.disabled = false; sendBtn.innerHTML = L === 'ru' ? RU.cta2 : UZ.cta2; }
 });
 document.getElementById('againBtn').addEventListener('click', () => { okBox.style.display = 'none'; of.style.display = 'flex'; });
 document.getElementById('backBtn').addEventListener('click', () => { out.style.display = 'none'; of.style.display = 'flex'; });
 document.getElementById('copyBtn').addEventListener('click', async e => {
-  try { await navigator.clipboard.writeText(msg.textContent); e.target.textContent = 'Nusxa olindi ✓'; }
-  catch (err) { e.target.textContent = "Matnni belgilab nusxa oling"; }
+  try { await navigator.clipboard.writeText(msg.textContent); e.target.textContent = D[L].copied; } catch (err) {}
 });
+
+applyLang();
 }
 </script>
 </body>
