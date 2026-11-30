@@ -70,7 +70,7 @@ textarea{padding:12px 14px;min-height:80px;resize:vertical;font-weight:600}
 label{font-size:13px;font-weight:700;color:#C9B8B9;display:block;margin-bottom:6px}
 .status{margin-top:24px}
 .status .msg{padding:16px 20px;border-radius:14px;background:#2A1517;color:#FFB3B6;font-weight:600}
-.steps{margin-top:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.steps{margin-top:18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .step{border-radius:14px;padding:14px;background:var(--card2);border:1px solid #2E2224;color:#8F7F80;font-weight:800;font-size:15px}
 .step .dot{width:30px;height:30px;border-radius:15px;background:#2E2224;display:grid;place-items:center;font-size:14px;margin-bottom:8px}
 .step.done{color:#fff;border-color:#5A2A2E}.step.done .dot{background:var(--hot);color:#1A0709}
@@ -99,7 +99,7 @@ footer{border-top:1px solid #2A1F21;margin-top:40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:26px;color:#A89597;font-size:14px}
 footer img{width:30px;height:30px;border-radius:8px;background:#fff;vertical-align:middle;margin-right:8px}
 .fab{position:fixed;right:18px;bottom:18px;z-index:6;width:58px;height:58px;border-radius:29px;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-@media(max-width:900px){.hero,.calc,.order{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
+@media(max-width:900px){.hero,.calc,.order{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}nav{display:none}}
 @media(max-width:600px){.rug{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.rug .n{grid-column:1/-1}.rug .sum{grid-column:1/-1;text-align:left}.bar .btn{min-height:44px;padding:0 14px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -201,8 +201,8 @@ footer img{width:30px;height:30px;border-radius:8px;background:#fff;vertical-ali
 const HOLATLAR = window.HOLATLAR || {};
 const YANGILANGAN = window.YANGILANGAN || '';
 const PRICE = 12000;
-const stages = ['Yuvilmoqda','Quridi','Qadoqlandi','Yetkazilmoqda','Topshirildi'];
-const notes = ['Gilamingiz sexda, hozir yuvilmoqda.','Gilamingiz yuvildi va quridi. Endi qadoqlanadi.','Gilamingiz qadoqlandi va tayyor! Tez orada yetkazib beramiz.',"Gilamingiz yo'lda — haydovchimiz olib bormoqda.",'Gilamingiz egasiga topshirildi. Rahmat!'];
+const stages = ['Qabul qilindi','Olib kelinmoqda','Yuvilmoqda','Quridi','Qadoqlandi','Topshirildi'];
+const notes = ["Buyurtmangiz qabul qilindi. Haydovchimiz gilamni olib ketish uchun keladi.","Haydovchimiz gilamingizni sexga olib kelmoqda.",'Gilamingiz sexda, hozir yuvilmoqda.','Gilamingiz yuvildi va quridi. Endi qadoqlanadi.','Gilamingiz qadoqlandi va tayyor! Tez orada yetkazib beramiz.','Gilamingiz egasiga topshirildi. Rahmat!'];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
@@ -220,6 +220,7 @@ document.getElementById('trackForm').addEventListener('submit', e => {
   if (!k) { st.innerHTML = '<p class="msg">Buyurtma raqamini kiriting.</p>'; return; }
   if (!Object.prototype.hasOwnProperty.call(HOLATLAR, k)) { st.innerHTML = '<p class="msg">' + esc(k) + " raqamli buyurtma hozir sexda topilmadi: gilam hali olib kelinmagan yoki allaqachon topshirilgan bo'lishi mumkin. Aniqlash uchun 88 036 00 60 ga qo'ng'iroq qiling.</p>"; return; }
   const cur = HOLATLAR[k];
+  if (cur < 0) { st.innerHTML = '<p class="msg">' + esc(k) + " raqamli buyurtma bekor qilingan. Savollar bo'lsa, 88 036 00 60 ga qo'ng'iroq qiling.</p>"; return; }
   st.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline"><b class="disp" style="font-size:22px">№ ' + esc(k) + '</b><b style="color:var(--soft);font-size:18px">' + stages[cur] + '</b></div><p style="margin-top:6px;color:#C9B8B9">' + notes[cur] + '</p><div class="steps">' +
     stages.map((s, i) => '<div class="step ' + (i < cur ? 'done' : i === cur ? 'now' : '') + '"><div class="dot">' + (i < cur ? '✓' : i + 1) + '</div>' + s + '</div>').join('') + '</div>';
 });
