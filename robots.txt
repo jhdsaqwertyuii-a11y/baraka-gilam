@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://jhdsaqwertyuii-a11y.github.io/baraka-gilam/sitemap.xml
