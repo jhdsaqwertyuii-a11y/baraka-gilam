@@ -171,7 +171,7 @@ footer img{width:30px;height:30px;border-radius:8px;background:#fff;vertical-ali
 <section id="buyurtma"><div class="wrap order">
 <div>
 <h2 class="disp">Buyurtma bering</h2>
-<p class="lead">Formani to'ldiring — tayyor xabarni Telegram'da bizga yuborasiz yoki qo'ng'iroq qiling.</p>
+<p class="lead">Formani to'ldiring — zakazingiz darhol operatorlarimizga boradi va ular siz bilan bog'lanadi.</p>
 <div class="contact"><a href="tel:+998880360060">Telefon: 88 036 00 60</a><a href="https://t.me/barakagilam_yuvish">Telegram: @barakagilam_yuvish</a><div>Manzil: Samarqand, Super yo'li</div></div>
 </div>
 <div>
@@ -180,13 +180,17 @@ footer img{width:30px;height:30px;border-radius:8px;background:#fff;vertical-ali
 <div><label for="fTel">Telefon raqam</label><input id="fTel" type="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required></div>
 <div><label for="fAdr">Manzil</label><input id="fAdr" autocomplete="street-address" placeholder="Mahalla, ko'cha, uy"></div>
 <div><label for="fNote">Izoh (ixtiyoriy)</label><textarea id="fNote" placeholder="Gilamlar soni, qulay vaqt"></textarea></div>
-<button class="btn hot" type="submit">Buyurtma xabarini tayyorlash</button>
+<input name="website" id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<button class="btn hot" type="submit" id="sendBtn">Buyurtma berish</button>
+<p class="note" id="sendErr" style="display:none;color:#FFB3B6"></p>
 </form>
+<div class="out" id="ok"><b style="font-size:20px">Rahmat! Zakazingiz qabul qilindi ✓</b><p style="color:var(--mute);margin-top:8px">Operatorimiz tez orada siz bilan bog'lanadi. Shoshilinch bo'lsa: 88 036 00 60.</p><button class="btn ghost" id="againBtn" type="button" style="margin-top:16px">Yana zakaz berish</button></div>
 <div class="out" id="out">
 <b style="font-size:18px">Xabaringiz tayyor</b>
 <p style="color:var(--mute);margin-top:6px">Nusxa oling va Telegram'da bizga yuboring yoki 88 036 00 60 ga qo'ng'iroq qiling.</p>
 <pre id="msg"></pre>
 <div class="row"><button class="btn white" id="copyBtn" type="button">Nusxa olish</button><a class="btn ghost" href="https://t.me/barakagilam_yuvish">Telegram'ni ochish</a><button class="btn ghost" id="backBtn" type="button">Tahrirlash</button></div>
+</div>
 </div>
 </div>
 </div></section>
@@ -201,6 +205,8 @@ footer img{width:30px;height:30px;border-radius:8px;background:#fff;vertical-ali
 const HOLATLAR = window.HOLATLAR || {};
 const YANGILANGAN = window.YANGILANGAN || '';
 const PRICE = 12000;
+// Google Apps Script manzili (zakazlar operatorlar Telegram guruhiga boradi). Bo'sh bo'lsa — eski usul: tayyor xabar.
+const ZAKAZ_URL = '';
 const stages = ['Qabul qilindi','Olib kelinmoqda','Yuvilmoqda','Quridi','Qadoqlandi','Topshirildi'];
 const notes = ["Buyurtmangiz qabul qilindi. Haydovchimiz gilamni olib ketish uchun keladi.","Haydovchimiz gilamingizni sexga olib kelmoqda.",'Gilamingiz sexda, hozir yuvilmoqda.','Gilamingiz yuvildi va quridi. Endi qadoqlanadi.','Gilamingiz qadoqlandi va tayyor! Tez orada yetkazib beramiz.','Gilamingiz egasiga topshirildi. Rahmat!'];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -242,16 +248,30 @@ drawRugs();
 
 // buyurtma
 const of = document.getElementById('orderForm'), out = document.getElementById('out'), msg = document.getElementById('msg');
-of.addEventListener('submit', e => {
+const okBox = document.getElementById('ok'), errP = document.getElementById('sendErr'), sendBtn = document.getElementById('sendBtn');
+of.addEventListener('submit', async e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
   const a = rugs.reduce((t, g) => t + area(g), 0);
+  const hisob = a > 0 ? (Math.round(a * 100) / 100).toString().replace('.', ',') + ' m², taxminan ' + fmt(a * PRICE) + " so'm" : '';
+  if (!v('fName') || v('fTel').replace(/\D/g, '').length < 9) { errP.textContent = "Ism va to'liq telefon raqamini yozing."; errP.style.display = 'block'; return; }
+  errP.style.display = 'none';
   let t = 'Assalomu alaykum! Gilam yuvishga buyurtma:\nIsm: ' + v('fName') + '\nTelefon: ' + v('fTel');
   if (v('fAdr')) t += '\nManzil: ' + v('fAdr');
   if (v('fNote')) t += '\nIzoh: ' + v('fNote');
-  if (a > 0) t += '\nKalkulyator: ' + (Math.round(a * 100) / 100).toString().replace('.', ',') + ' m², taxminan ' + fmt(a * PRICE) + " so'm";
-  msg.textContent = t; of.style.display = 'none'; out.style.display = 'block';
+  if (hisob) t += '\nKalkulyator: ' + hisob;
+  msg.textContent = t;
+  if (!ZAKAZ_URL) { of.style.display = 'none'; out.style.display = 'block'; return; }
+  sendBtn.disabled = true; sendBtn.textContent = 'Yuborilmoqda...';
+  try {
+    const body = new URLSearchParams({ ism: v('fName'), tel: v('fTel'), manzil: v('fAdr'), izoh: v('fNote'), hisob, website: v('fWeb') });
+    await fetch(ZAKAZ_URL, { method: 'POST', mode: 'no-cors', body });
+    of.reset(); of.style.display = 'none'; okBox.style.display = 'block';
+  } catch (err) {
+    of.style.display = 'none'; out.style.display = 'block';
+  } finally { sendBtn.disabled = false; sendBtn.textContent = 'Buyurtma berish'; }
 });
+document.getElementById('againBtn').addEventListener('click', () => { okBox.style.display = 'none'; of.style.display = 'flex'; });
 document.getElementById('backBtn').addEventListener('click', () => { out.style.display = 'none'; of.style.display = 'flex'; });
 document.getElementById('copyBtn').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(msg.textContent); e.target.textContent = 'Nusxa olindi ✓'; }
